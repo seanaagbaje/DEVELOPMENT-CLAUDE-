@@ -1,0 +1,70 @@
+.monthly {
+  position: absolute;
+  top: calc(50% - 7.3px);
+  left: calc(50% - 26px);
+  letter-spacing: 0.01em;
+  line-height: var(--font-size-xs);
+  font-weight: 500;
+}
+.monthlyWrapper {
+  position: absolute;
+  top: calc(50% - 19.5px);
+  left: calc(50% - 73.4px);
+  width: 146.8px;
+  height: 40px;
+}
+.review {
+  width: 153px;
+  position: relative;
+  backdrop-filter: blur(11.1px);
+  border-radius: var(--br-31xl);
+  background-color: var(--color-gray-1500);
+  border: 1.1px solid var(--color-darkslategray-500);
+  box-sizing: border-box;
+  height: 47px;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: none;
+  z-index: 0;
+}
+.review1 {
+  width: 153px;
+  position: relative;
+  backdrop-filter: blur(11.1px);
+  border-radius: var(--br-31xl);
+  border: 1.1px solid var(--color-darkslategray-700);
+  box-sizing: border-box;
+  height: 47px;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: none;
+  z-index: 1;
+}
+.glowIcon {
+  height: 713px;
+  width: 1522px;
+  position: absolute;
+  margin: 0 !important;
+  top: 0px;
+  left: 116px;
+  z-index: 2;
+}
+.glow {
+  width: 1488px;
+  margin: 0 !important;
+  position: absolute;
+  top: 0px;
+  left: 120px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: var(--padding-3xs);
+  box-sizing: border-box;
+  gap: var(--gap-3xs);
+  z-index: 2;
+  text-align: center;
+  font-size: var(--font-size-xs);
+  color: var(--color-white);
+  font-family: var(--font-plus-jakarta-sans);
+}

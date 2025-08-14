@@ -1,0 +1,79 @@
+volumes:
+  shared-pdfs:
+  downloaded-images:
+  static-content:
+  postgres-data:
+  redis-data:
+
+services:
+  web:
+    build: .
+    ports:
+      - "5050:5000"
+    depends_on:
+      - db
+      - redis
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=postgresql://sean:yourpassword@db:5432/tradeitdb
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - FLASK_ENV=development
+      - FLASK_APP=app.py
+    volumes:
+      - .:/app
+      - ./personalized_pdfs:/app/personalized_pdfs
+      - shared-pdfs:/app/personalized_pdfs
+      - ./downloaded_images:/app/downloaded_images
+      - ./static:/app/static
+      - ./migrations:/app/migrations
+      - downloaded-images:/app/downloaded_images
+      - static-content:/app/static
+    restart: always
+    command: flask run --host=0.0.0.0 --port=5000
+
+  celery:
+    build: .
+    command: celery -A app.celery worker --loglevel=info
+    depends_on:
+      - db
+      - redis
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=postgresql://sean:yourpassword@db:5432/tradeitdb
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - FLASK_ENV=development
+      - FLASK_APP=app.py
+    volumes:
+      - .:/app
+      - ./personalized_pdfs:/app/personalized_pdfs
+      - shared-pdfs:/app/personalized_pdfs
+      - ./downloaded_images:/app/downloaded_images
+      - ./static:/app/static
+      - downloaded-images:/app/downloaded_images
+      - static-content:/app/static
+    restart: always
+
+  db:
+    image: postgres:13
+    restart: always
+    environment:
+      POSTGRES_USER: sean
+      POSTGRES_PASSWORD: yourpassword
+      POSTGRES_DB: tradeitdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:latest
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --maxmemory 512mb --maxmemory-policy allkeys-lru

@@ -1,0 +1,29 @@
+.cIcon,
+.dIcon {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  right: 0;
+  bottom: 0.49%;
+  left: 0;
+  max-width: 100%;
+  overflow: hidden;
+  max-height: 100%;
+}
+.dIcon {
+  height: 81.46%;
+  width: 45.37%;
+  top: 18.54%;
+  right: 27.32%;
+  bottom: 0;
+  left: 27.32%;
+  z-index: 1;
+}
+.facebook {
+  width: 20.5px;
+  height: 20.5px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}

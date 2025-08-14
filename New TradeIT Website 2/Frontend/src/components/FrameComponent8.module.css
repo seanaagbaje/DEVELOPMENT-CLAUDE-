@@ -1,0 +1,222 @@
+.tradeitAcceleratedBorderless {
+  width: 85.2px;
+  height: 86.1px;
+  position: relative;
+  object-fit: cover;
+}
+.planVisual {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: var(--padding-11xs) 0px 0px;
+}
+.free {
+  color: var(--color-mediumslateblue-200);
+}
+.getYourOwnCustomizedTradin {
+  margin: 0;
+  color: var(--color-white);
+}
+.tradeitPlanGetContainer {
+  margin: 0;
+  height: 96px;
+  width: 335.3px;
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+.tradeitPlan {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--gap-3xs-8);
+  max-width: 100%;
+}
+.plan1 {
+  border-radius: var(--br-xl);
+  background-color: var(--color-gray-1400);
+  border: 2px solid var(--color-darkslategray-500);
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: var(--padding-lgi) var(--padding-5xs) var(--padding-lgi)
+    var(--padding-3xl);
+  max-width: 100%;
+  flex-shrink: 0;
+}
+.tradeitAcceleratedBorderless1 {
+  width: 91.6px;
+  height: 86px;
+  position: relative;
+  object-fit: cover;
+}
+.planBorders {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 0px 0px var(--padding-10xs-9);
+}
+.ourCustom {
+  margin: 0;
+  color: var(--color-white);
+  white-space: pre-wrap;
+}
+.tradeitAcceleratedOurContainer {
+  height: 101.4px;
+  width: 305.3px;
+  position: relative;
+  letter-spacing: 0.01em;
+  line-height: var(--font-size-13xl);
+  display: inline-block;
+}
+.traditPlan {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.tradeitAccelerated {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: var(--gap-lgi-8);
+}
+.plan2 {
+  border-radius: var(--br-xl);
+  background-color: var(--color-gray-1400);
+  border: 2px solid var(--color-darkslategray-500);
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: var(--padding-lgi) var(--padding-5xs) var(--padding-sm)
+    var(--padding-15xl);
+  max-width: 100%;
+  flex-shrink: 0;
+}
+.tradeitAcceleratedBorderless2 {
+  width: 88.9px;
+  height: 86px;
+  position: relative;
+  object-fit: cover;
+}
+.tradeitAcceleratedBorderlessWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: var(--padding-5xs-7) 0px 0px;
+}
+.applicationProcess {
+  margin: 0;
+}
+.applicationProcessApplyContainer {
+  margin: 0;
+  height: 101.4px;
+  width: 289.4px;
+  position: relative;
+  display: inline-block;
+}
+.tradeitConcierge {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--gap-9xl-6);
+}
+.plan3 {
+  width: 465px;
+  border-radius: var(--br-xl);
+  background-color: var(--color-gray-1400);
+  border: 2px solid var(--color-darkslategray-500);
+  box-sizing: border-box;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: var(--padding-base) var(--padding-3xl);
+  min-height: 139px;
+  max-width: 100%;
+}
+.container {
+  align-self: stretch;
+  height: 139px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--gap-29xl);
+  max-width: 100%;
+}
+.containerWrapper {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 0px var(--padding-101xl);
+  box-sizing: border-box;
+  max-width: 100%;
+  text-align: left;
+  font-size: var(--font-size-3xl);
+  color: var(--color-cornflowerblue);
+  font-family: var(--font-manrope);
+}
+
+@media screen and (max-width: 1525px) {
+  .container {
+    height: auto;
+    flex-wrap: wrap;
+  }
+}
+@media screen and (max-width: 1225px) {
+  .tradeitPlanGetContainer {
+    font-size: var(--font-size-lg);
+    line-height: var(--font-size-7xl);
+  }
+
+  .applicationProcessApplyContainer {
+    font-size: var(--font-size-lg);
+    line-height: var(--font-size-7xl);
+  }
+
+  .containerWrapper {
+    padding-left: var(--padding-xl);
+    padding-right: var(--padding-xl);
+    box-sizing: border-box;
+  }
+}
+@media screen and (max-width: 850px) {
+  .tradeitPlan {
+    flex-wrap: wrap;
+  }
+
+  .tradeitAccelerated {
+    flex-wrap: wrap;
+  }
+
+  .tradeitConcierge {
+    flex-wrap: wrap;
+  }
+
+  .container {
+    gap: var(--gap-5xl);
+  }
+
+  .containerWrapper {
+    padding-left: var(--padding-41xl);
+    padding-right: var(--padding-41xl);
+    box-sizing: border-box;
+  }
+}

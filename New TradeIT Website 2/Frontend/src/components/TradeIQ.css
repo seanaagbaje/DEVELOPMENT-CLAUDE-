@@ -1,0 +1,369 @@
+.webIcon {
+  height: auto;
+  width: 430px;
+  position: relative;
+  border-radius: var(--br-mini);
+  object-fit: cover;
+  max-width: 100%;
+  z-index: 0;
+}
+.mobileIcon {
+  width: 110px;
+  position: absolute;
+  border-radius: var(--br-base);
+  max-height: 100%;
+  object-fit: cover;
+  z-index: 2;
+  right: -15px;
+  bottom: 20px;
+}
+
+.accelerated {
+    display: block; /* Change back to block */
+    background: linear-gradient(
+      120deg,
+      #caa97d 0%,
+      #caa97d 45%,
+      #fff8e1 50%,
+      #caa97d 55%,
+      #caa97d 100%
+    );
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: metallicShine 5s linear infinite;
+  }
+
+  @keyframes metallicShine {
+    0% {
+      background-position: 150% center;
+    }
+    100% {
+      background-position: -150% center;
+    }
+  }
+
+
+.welcomeToTradeitContainer {
+  margin: 0;
+  height: auto;
+  width: 100%;
+  position: relative;
+  display: inline-block;
+  font-size: 56px;
+  line-height: 1.1;
+}
+.welcomeTitle {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 0px var(--padding-12xs);
+}
+.theOnlyTrading {
+  width: 100%;
+  position: relative;
+  font-size: var(--font-size-xl);
+  line-height: 1.6;
+  font-weight: 500;
+  color: var(--color-silver-100);
+  display: inline-block;
+}
+.subheaderContent {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 15px;
+  max-width: 100%;
+}
+.hogwartWavesIcon {
+  width: 1177.3px;
+  position: relative;
+  height: 1177.3px;
+  object-fit: contain;
+  display: none;
+  z-index: 3;
+}
+.tradeIQChild {
+  width: 313.3px;
+  position: relative;
+  height: 313.3px;
+  display: none;
+  z-index: 4;
+}
+.laptop {
+  width: 614.6px;
+  position: absolute;
+  margin: 0 !important;
+  top: calc(50% - 509.85px);
+  left: 1470.8px;
+  height: 368.8px;
+  transform: rotate(180deg);
+  transform-origin: 0 0;
+  display: none;
+  z-index: 5;
+}
+.tradeIQ {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center; /* Changed to center to bring elements closer */
+  padding: 5px 0; /* Removed horizontal padding */
+  box-sizing: border-box;
+  position: relative;
+  max-width: 100%;
+  text-align: left;
+  font-size: var(--font-size-37xl);
+  color: var(--color-white);
+  font-family: var(--font-manrope);
+  gap: 20px; /* Add a small gap */
+}
+
+/* Large Laptops and Desktops (1440px - 1600px) */
+@media screen and (max-width: 1600px) {
+  .webIcon {
+    height: auto;
+    width: 430px;
+  }
+  
+  .mobileIcon {
+    width: 110px;
+    right: -15px;
+    bottom: 20px;
+  }
+  
+  .welcomeToTradeitContainer {
+    font-size: 54px;
+  }
+  
+  .theOnlyTrading {
+    font-size: var(--font-size-lg);
+    line-height: 1.5;
+  }
+  
+  .tradeIQ {
+    padding: 5px 0;
+    gap: 15px; /* Less gap */
+  }
+  
+  .subheaderContent {
+    gap: 12px;
+  }
+}
+
+/* Medium Laptops (1225px - 1440px) */
+@media screen and (max-width: 1525px) {
+  .welcomeToTradeitContainer {
+    font-size: 50px;
+  }
+  
+  .webIcon {
+    width: 400px;
+  }
+  
+  .mobileIcon {
+    width: 100px;
+    right: -15px;
+    bottom: 15px;
+  }
+  
+  .tradeIQ {
+    padding: 5px 0;
+    gap: 10px;
+  }
+  
+  .subheaderContent {
+    gap: 10px;
+  }
+}
+
+/* Small Laptops (1024px - 1224px) */
+@media screen and (max-width: 1225px) {
+  .welcomeToTradeitContainer {
+    font-size: 45px;
+  }
+
+  .theOnlyTrading {
+    font-size: var(--font-size-base);
+    line-height: 1.5;
+  }
+  
+  .webIcon {
+    width: 360px;
+  }
+  
+  .mobileIcon {
+    width: 90px;
+    right: -10px;
+    bottom: 15px;
+  }
+  
+  .tradeIQ {
+    padding: 5px 0;
+    gap: 5px;
+  }
+  
+  .subheaderContent {
+    gap: 8px;
+  }
+}
+
+/* Tablets and iPads (768px - 1023px) */
+@media screen and (max-width: 1024px) {
+  .tradeIQ {
+    flex-direction: column;
+    padding: 30px 15px;
+    align-items: center;
+  }
+  
+  .webIcon {
+    width: 500px;
+    max-width: 90%;
+    order: 2;
+    margin-top: 20px;
+    margin-right: 0;
+  }
+  
+  .mobileIcon {
+    width: 100px;
+    right: 5%;
+    bottom: 10%;
+    z-index: 5;
+  }
+  
+  .subheaderContent {
+    width: 90%;
+    order: 1;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .welcomeToTradeitContainer {
+    font-size: var(--font-size-12xl);
+    line-height: 1.3;
+    text-align: center;
+  }
+  
+  .welcomeTitle {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+  
+  .theOnlyTrading {
+    text-align: center;
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+  }
+  
+  /* Create a container for the images */
+  .imageContainer {
+    position: relative;
+    width: 500px;
+    max-width: 90%;
+  }
+}
+
+/* Large Mobile and Small Tablets (481px - 767px) */
+@media screen and (max-width: 850px) {
+  .welcomeToTradeitContainer {
+    font-size: var(--font-size-10xl);
+    line-height: 1.3;
+    height: auto;
+  }
+  
+  .webIcon {
+    width: 450px;
+    max-width: 95%;
+  }
+  
+  .mobileIcon {
+    width: 80px;
+    right: 5%;
+    bottom: 8%;
+  }
+  
+  .theOnlyTrading {
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+    width: 100%;
+  }
+  
+  .subheaderContent {
+    width: 95%;
+    gap: 15px;
+  }
+  
+  .tradeIQ {
+    padding: 25px 10px;
+  }
+}
+
+/* Mobile Phones (320px - 480px) */
+@media screen and (max-width: 480px) {
+  .welcomeToTradeitContainer {
+    font-size: var(--font-size-6xl);
+    line-height: 1.3;
+    width: 100%;
+    height: auto;
+  }
+  
+  .webIcon {
+    width: 320px;
+    max-width: 95%;
+    margin-top: 15px;
+  }
+  
+  .mobileIcon {
+    width: 65px;
+    right: 5%;
+    bottom: 7%;
+  }
+  
+  .subheaderContent {
+    width: 100%;
+    gap: 10px;
+  }
+  
+  .theOnlyTrading {
+    font-size: var(--font-size-xs);
+    line-height: 1.4;
+    padding: 0 10px;
+  }
+  
+  .tradeIQ {
+    padding: 20px 5px;
+    flex-wrap: wrap;
+  }
+  
+  .welcomeTitle {
+    padding: 0 5px;
+  }
+}
+
+/* Extra Small Mobile Phones (< 320px) */
+@media screen and (max-width: 320px) {
+  .welcomeToTradeitContainer {
+    font-size: var(--font-size-5xl);
+    line-height: 1.2;
+  }
+  
+  .webIcon {
+    width: 280px;
+    max-width: 95%;
+  }
+  
+  .mobileIcon {
+    width: 50px;
+    right: 5%;
+    bottom: 7%;
+  }
+  
+  .theOnlyTrading {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+}

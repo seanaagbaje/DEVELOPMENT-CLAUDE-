@@ -1,0 +1,48 @@
+.scroll-to-bottom-wrapper {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.scroll-to-bottom-btn {
+  background-color: #7B61FF !important;
+  color: white !important;
+  box-shadow: 0 6px 18px rgba(123, 97, 255, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  pointer-events: auto;
+}
+
+.scroll-to-bottom-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(123, 97, 255, 0.5);
+}
+
+.apply-text-straight {
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'Manrope', sans-serif;
+  margin-bottom: 8px;
+  color: transparent;
+  background: linear-gradient(120deg, #ffffff, #d6c7ff, #ffffff);
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: shine 3s linear infinite;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+@keyframes shine {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}

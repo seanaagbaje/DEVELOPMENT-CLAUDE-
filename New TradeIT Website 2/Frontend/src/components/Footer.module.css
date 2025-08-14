@@ -1,0 +1,610 @@
+.tradeItIlogo2 {
+  align-self: stretch;
+  height: 35px;
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+.tradeItIlogo2Wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  z-index: 0;
+}
+
+/* New logo container for logo + trademark */
+.logoContainer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 6px;
+  z-index: 0;
+}
+
+.wwwtradeitsolutionscom {
+  height: 20px;
+  width: 289px;
+  position: relative;
+  font-weight: 500;
+  display: inline-block;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+/* New copyright container styles */
+.copyrightContainer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  width: 100%;
+  z-index: 3;
+}
+
+.copyrightSymbol {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-white);
+  line-height: 1;
+}
+
+.copyrightIcon {
+  height: 18px;
+  width: 18px;
+  position: relative;
+  object-fit: cover;
+  z-index: 2;
+  display: none; /* Hidden since we're using the © symbol */
+}
+
+/* Updated tradeitSolutionsLlc class */
+.tradeitSolutionsLlc {
+  height: 20px;
+  width: auto;
+  position: relative;
+  font-weight: 500;
+  white-space: nowrap;
+  display: inline-block;
+  flex-shrink: 0;
+  margin: 0;
+  z-index: 3;
+}
+
+/* New trademark icon styles */
+.trademarkIcon {
+  height: 16px;
+  width: 16px;
+  object-fit: cover;
+  margin-bottom: 4px;
+}
+
+.appStoreIcon {
+  width: 121.4px;
+  position: absolute;
+  margin: 0 !important;
+  top: 181.7px;
+  left: 4.3px;
+  border-radius: var(--br-4xs-6);
+  height: 42.2px;
+  object-fit: cover;
+  display: none;
+  z-index: 4;
+}
+.googlePlayStore {
+  width: 121.4px;
+  position: absolute;
+  margin: 0 !important;
+  top: 223.9px;
+  left: 132.6px;
+  border-radius: var(--br-4xs-6);
+  height: 42.2px;
+  object-fit: cover;
+  display: none;
+  z-index: 5;
+}
+.tradeitSoutions {
+  width: 316.7px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  align-content: flex-end;
+  position: relative;
+  gap: 16px 8px;
+  z-index: 0;
+}
+.offerings1 {
+  align-self: stretch;
+  height: 22px;
+  position: relative;
+  display: inline-block;
+  color: var(--color-mediumslateblue-200);
+  z-index: 0;
+}
+.freeTradingPlan {
+  align-self: stretch;
+  height: 20px;
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+.tradeitAccelerated {
+  align-self: stretch;
+  height: 20px;
+  position: relative;
+  white-space: pre-wrap;
+  display: inline-block;
+  z-index: 2;
+}
+.tradeitAccelerated1 {
+  width: 206.9px;
+  position: absolute;
+  margin: 0 !important;
+  top: 157.4px;
+  left: 0px;
+  white-space: pre-wrap;
+  display: none;
+  z-index: 3;
+}
+.tradeitConcierge {
+  width: 190px;
+  position: absolute;
+  margin: 0 !important;
+  top: 206.3px;
+  left: 0.1px;
+  white-space: pre-wrap;
+  display: none;
+  z-index: 4;
+}
+.offerings {
+  width: 222.3px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 18px;
+  z-index: 1;
+  font-size: var(--font-size-lg);
+}
+.company1 {
+  align-self: stretch;
+  height: 22px;
+  position: relative;
+  display: inline-block;
+  color: var(--color-mediumslateblue-200);
+  z-index: 0;
+}
+.termsCondition {
+  align-self: stretch;
+  height: 20px;
+  position: relative;
+  display: inline-block;
+  z-index: 2;
+}
+.termsCondition1 {
+  width: 206.9px;
+  position: absolute;
+  margin: 0 !important;
+  top: 157.5px;
+  left: 2.8px;
+  display: none;
+  z-index: 3;
+}
+.privacyPolicy {
+  width: 190px;
+  position: absolute;
+  margin: 0 !important;
+  top: 206.4px;
+  left: 2.9px;
+  display: none;
+  z-index: 4;
+}
+.company {
+  width: 225.1px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: relative;
+  gap: 18px;
+  z-index: 2;
+  font-size: var(--font-size-lg);
+}
+.socialIcons {
+  width: 20.5px;
+  height: 17.9px;
+  position: relative;
+}
+.instagramIcon {
+  width: 20.5px;
+  height: 20.5px;
+  position: relative;
+}
+.socialIcons1 {
+  align-self: stretch;
+  height: 20.5px;
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.socialMedia {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  z-index: 3;
+  padding-bottom: 0;
+}
+.community1 {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  display: none;
+}
+.twitter {
+  margin: 0;
+}
+.twitterInstagramFacebookContainer {
+  position: absolute;
+  top: 44.9px;
+  left: 4.4px;
+  line-height: 51.7px;
+  font-weight: 500;
+  color: var(--color-white);
+  display: none;
+}
+.community {
+  height: 0px;
+  width: 0px;
+  position: absolute;
+  margin: 0 !important;
+  top: 8.5px;
+  left: 1087.5px;
+  z-index: 4;
+  color: var(--color-mediumslateblue-200);
+}
+.container {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  position: relative;
+  gap: 80px;
+  padding: 0 20px;
+}
+.footer {
+  width: 100vw;
+  background-color: var(--color-gray-800);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 40px 0;
+  box-sizing: border-box;
+  margin-top: auto;
+  left: 0;
+  right: 0;
+  text-align: left;
+  font-size: var(--font-size-xl-7);
+  color: var(--color-white);
+  font-family: var(--font-plus-jakarta-sans);
+}
+
+/* Improved tablet positioning */
+@media screen and (max-width: 992px) and (min-width: 769px) {
+  .container {
+    gap: 50px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0 30px;
+  }
+  
+  .tradeitSoutions {
+    width: 100%;
+    max-width: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    gap: 14px 6px;
+  }
+  
+  .logoContainer {
+    justify-content: center;
+    width: 100%;
+  }
+  
+  .tradeItIlogo2Wrapper {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .tradeItIlogo2 {
+    margin: 0 auto;
+    height: 32px;
+  }
+  
+  .trademarkIcon {
+    height: 14px;
+    width: 14px;
+  }
+  
+  .wwwtradeitsolutionscom,
+  .tradeitSolutionsLlc {
+    text-align: center;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    height: 18px;
+  }
+  
+  .copyrightContainer {
+    justify-content: center;
+    width: 100%;
+  }
+  
+  .copyrightIcon {
+    margin: 0 auto;
+    display: block;
+    height: 16px;
+    width: 16px;
+  }
+  
+  .offerings, .company {
+    width: 40%;
+    max-width: 250px;
+    margin: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  
+  .offerings1, .company1 {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 10px;
+    height: 20px;
+  }
+  
+  .freeTradingPlan, .tradeitAccelerated, .termsCondition {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 6px;
+    height: 18px;
+  }
+  
+  .socialMedia {
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-top: 25px;
+    padding-bottom: 0;
+  }
+  
+  .socialIcons, .instagramIcon, .socialIcons1 {
+    margin: 0 5px;
+  }
+  
+  .footer {
+    padding: 35px 0;
+  }
+}
+
+/* Mobile tablet positioning (768px and below) */
+@media screen and (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 0 20px;
+  }
+  
+  .tradeitSoutions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 8px 5px;
+  }
+  
+  .logoContainer {
+    justify-content: center;
+    width: 100%;
+  }
+  
+  .tradeItIlogo2Wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .tradeItIlogo2 {
+    margin: 0 auto;
+    height: 30px;
+  }
+  
+  .trademarkIcon {
+    height: 12px;
+    width: 12px;
+  }
+  
+  .wwwtradeitsolutionscom,
+  .tradeitSolutionsLlc {
+    width: 100%;
+    text-align: center;
+    height: 18px;
+    font-size: 16px;
+  }
+  
+  .copyrightContainer {
+    justify-content: center;
+    width: 100%;
+  }
+  
+  .copyrightIcon {
+    display: block;
+    margin: 0 auto;
+    height: 16px;
+    width: 16px;
+  }
+  
+  .offerings, .company {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  
+  .offerings1, .company1,
+  .freeTradingPlan, .tradeitAccelerated, .termsCondition {
+    width: 100%;
+    text-align: center;
+    height: 18px;
+  }
+  
+  .socialMedia {
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 15px;
+    padding-bottom: 0;
+  }
+  
+  .socialIcons, .instagramIcon, .socialIcons1 {
+    margin: 0 5px;
+  }
+  
+  .footer {
+    padding: 20px 0;
+  }
+}
+
+/* Small tablet positioning */
+@media screen and (max-width: 576px) {
+  .container {
+    padding: 0 15px;
+    gap: 15px;
+  }
+  
+  .tradeitSoutions, .offerings, .company {
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  
+  .footer {
+    padding: 15px 0;
+  }
+  
+  .container > * {
+    width: 100%;
+    text-align: center;
+    display: flex;
+    align-items: center;
+  }
+  
+  .tradeitSoutions, .offerings, .company {
+    flex-direction: column;
+  }
+  
+  .socialMedia {
+    flex-direction: row;
+    justify-content: center;
+    gap: 20px;
+    padding-bottom: 0;
+    margin-top: 10px;
+  }
+  
+  .socialIcons, .instagramIcon, .socialIcons1 {
+    margin: 0 2px;
+  }
+  
+  .tradeItIlogo2 {
+    height: 28px;
+  }
+}
+
+/* Very small mobile */
+@media screen and (max-width: 480px) {
+  .wwwtradeitsolutionscom,
+  .tradeitSolutionsLlc {
+    font-size: 14px;
+    height: 16px;
+  }
+  
+  .copyrightSymbol {
+    font-size: 14px;
+  }
+  
+  .offerings1, .company1 {
+    font-size: 16px;
+    height: 18px;
+  }
+  
+  .freeTradingPlan, .tradeitAccelerated, .termsCondition {
+    font-size: 13px;
+    height: 16px;
+  }
+  
+  .socialMedia {
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;
+    padding-bottom: 0;
+  }
+  
+  .socialIcons, .instagramIcon, .socialIcons1 {
+    width: 16px;
+    height: 16px;
+    margin: 0 1px;
+  }
+  
+  .tradeItIlogo2 {
+    height: 25px;
+  }
+  
+  .trademarkIcon {
+    height: 10px;
+    width: 10px;
+  }
+  
+  .copyrightIcon {
+    height: 14px;
+    width: 14px;
+  }
+  
+  .footer {
+    padding: 15px 0 10px;
+  }
+  
+  .container {
+    gap: 12px;
+  }
+  
+  .offerings, .company {
+    gap: 5px;
+  }
+}

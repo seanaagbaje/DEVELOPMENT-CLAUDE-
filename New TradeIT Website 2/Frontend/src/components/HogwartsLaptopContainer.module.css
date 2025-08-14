@@ -1,0 +1,139 @@
+.fundamentals {
+  height: 1.9px;
+  width: 29.4px;
+  position: relative;
+  line-height: 1.9px;
+  font-weight: 600;
+  display: inline-block;
+}
+.forex {
+  border-radius: var(--br-6xs-8);
+  background-color: var(--color-paleturquoise-100);
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: var(--padding-8xs-5) var(--padding-7xs) var(--padding-8xs-4);
+  flex-shrink: 0;
+}
+.tradingInitiation {
+  width: 83.1px;
+  height: 10.4px;
+  position: relative;
+  display: inline-block;
+  color: var(--color-white);
+  text-align: left;
+  flex-shrink: 0;
+}
+.forexParent {
+  margin-top: -34.6px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--gap-5xs-2);
+  text-align: center;
+  color: var(--color-darkslategray-400);
+}
+.graspEssentialStock {
+  height: 29.1px;
+  width: 96.5px;
+  position: relative;
+  letter-spacing: 0.02em;
+  line-height: 9.7px;
+  display: inline-block;
+}
+.hogwartsDescriptionWrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 0px 0px var(--padding-6xs-9);
+  font-size: var(--font-size-7xs-7);
+}
+.hogwartsEmptyEnrollment {
+  width: 56.2px;
+  height: 10.4px;
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.ofStudentsAre {
+  width: 77.9px;
+  height: 4px;
+  position: relative;
+  font-size: var(--font-size-9xs);
+  letter-spacing: 0.02em;
+  line-height: var(--font-size-9xs);
+  display: inline-block;
+  flex-shrink: 0;
+}
+.hogwartsEnrollmentWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--gap-9xs-8);
+  font-size: var(--font-size-sm-7);
+}
+.frameParent {
+  height: 94.8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: var(--padding-15xl-3) 0px var(--padding-12xs-1);
+  box-sizing: border-box;
+  gap: var(--gap-6xs-2);
+}
+.hogwartsLaptopContainerInner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: var(--padding-9xs-1) 0px 0px;
+}
+.hogwartsEmptyWrapper {
+  height: 101px;
+  width: 123.8px;
+  position: relative;
+  border-radius: var(--br-mini-3);
+  overflow: hidden;
+  flex-shrink: 0;
+  object-fit: cover;
+  transform: rotate(-180deg);
+}
+.hogwartsLaptopContainerChild {
+  width: 10px;
+  position: relative;
+  background-color: var(--color-gainsboro);
+  height: 10px;
+  display: none;
+}
+.hogwartsLaptopContainer {
+  position: absolute;
+  top: calc(50% + 31px);
+  left: 637.8px;
+  box-shadow: 0px 24.2px 20.9px rgba(0, 0, 0, 0.25);
+  border-radius: var(--br-xl);
+  background-color: var(--color-gray-1200);
+  border: 1.1px solid var(--color-gray-300);
+  box-sizing: border-box;
+  height: 134.1px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: var(--padding-base-4) var(--padding-mini) var(--padding-base-4)
+    var(--padding-mid);
+  gap: var(--gap-3xs);
+  transform: rotate(180deg);
+  transform-origin: 0 0;
+  z-index: 2;
+  text-align: left;
+  font-size: var(--font-size-8xs-1);
+  color: var(--color-white);
+  font-family: var(--font-manrope);
+}

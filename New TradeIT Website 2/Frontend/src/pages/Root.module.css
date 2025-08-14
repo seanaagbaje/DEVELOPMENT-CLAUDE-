@@ -1,0 +1,248 @@
+/* Preloader Styles */
+:root {
+  --color-primary: #585def;
+  --color-secondary: #7374a6;
+}
+
+html, body {
+  background-color: var(--color-gray-600);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-gray-600);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.bounce-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.bounce-ball {
+  position: absolute;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  opacity: 0.7;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-50vh);
+  }
+}
+
+.logo-formation {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.logo-formation.visible {
+  opacity: 1;
+}
+
+.preloader.zoom-out {
+  transform: scale(30);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.7s cubic-bezier(0.75, 0, 0.25, 1);
+}
+
+.preloader-logo {
+  width: 200px;
+  height: auto;
+  opacity: 0;
+  animation: 
+    logoFadeIn 0.8s forwards,
+    logoInitialScale 1.2s ease-out forwards;
+}
+
+@keyframes logoFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes logoInitialScale {
+  from {
+    transform: scale(0.7);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Root styles */
+.root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-gray-600);
+  overflow: auto;
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+
+.root.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Root styles - Add this to your sections/style.css file */
+
+/* Basic reset and global styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-gray-600);
+  color: #ffffff;
+  font-family: "Manrope", "Plus Jakarta Sans", Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Main home page container */
+.home-page {
+  width: 100%;
+  background-color: #181820;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Content container with proper layout */
+.content-container {
+  width: 100%;
+  max-width: 1728px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Section styling */
+.section {
+  width: 100%;
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+/* Specific section spacing */
+.hero-section {
+  margin-bottom: 0;
+}
+
+.enhance-section {
+  margin: 60px 0;
+}
+
+.trading-plan-section {
+  margin: 80px 0;
+}
+
+.application-section {
+  margin: 80px 0;
+}
+
+.accelerator-section {
+  margin: 80px 0;
+}
+
+.frame-section {
+  margin: 80px 0;
+}
+
+.container-wrapper-section {
+  margin: 60px 0;
+}
+
+/* Media queries for responsive layout */
+@media screen and (max-width: 1440px) {
+  .content-container {
+    max-width: 100%;
+  }
+  
+  .section {
+    padding: 0 20px;
+  }
+}
+
+@media screen and (max-width: 992px) {
+  .section {
+    padding: 0 15px;
+    margin: 40px 0;
+  }
+  
+  .hero-section {
+    margin-bottom: 0;
+  }
+  
+  .enhance-section, 
+  .trading-plan-section, 
+  .application-section, 
+  .accelerator-section, 
+  .frame-section, 
+  .container-wrapper-section {
+    margin: 50px 0;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .section {
+    padding: 0 10px;
+    margin: 30px 0;
+  }
+  
+  .enhance-section, 
+  .trading-plan-section, 
+  .application-section, 
+  .accelerator-section, 
+  .frame-section, 
+  .container-wrapper-section {
+    margin: 40px 0;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .section {
+    padding: 0 5px;
+    margin: 25px 0;
+  }
+  
+  .enhance-section, 
+  .trading-plan-section, 
+  .application-section, 
+  .accelerator-section, 
+  .frame-section, 
+  .container-wrapper-section {
+    margin: 30px 0;
+  }
+}

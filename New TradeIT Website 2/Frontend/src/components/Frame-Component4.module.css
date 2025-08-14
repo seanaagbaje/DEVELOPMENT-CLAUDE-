@@ -1,0 +1,24 @@
+.role5Wrapper {
+  align-self: stretch;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 0 121px 0 120px;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+@media screen and (max-width: 1500px) {
+  .role5Wrapper {
+    padding-left: var(--padding-20);
+    padding-right: var(--padding-20);
+    box-sizing: border-box;
+  }
+}
+@media screen and (max-width: 450px) {
+  .role5Wrapper {
+    padding-left: var(--padding-60);
+    padding-right: var(--padding-60);
+    box-sizing: border-box;
+  }
+}

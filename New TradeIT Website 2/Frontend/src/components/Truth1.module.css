@@ -1,0 +1,468 @@
+.truth2 {
+  width: 100%;
+  min-height: 500px;
+  border-radius: var(--br-xl);
+  background-color: var(--color-gray-1400);
+  border: 2px solid var(--color-darkslategray-500);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 60px 40px;
+  gap: 40px;
+  text-align: left;
+  font-size: var(--font-size-21xl);
+  color: var(--color-white);
+  font-family: var(--font-manrope);
+  overflow: hidden;
+  position: relative;
+}
+
+.alumniContent {
+  flex: 1;
+  max-width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 20px;
+  z-index: 1;
+}
+
+.exclusiveAlumniNetwork {
+  margin: 0;
+  width: 100%;
+position: relative;
+font-size: 40px;
+letter-spacing: 0.01em;
+line-height: 1.2;
+font-weight: 400;
+font-family: inherit;
+  background: linear-gradient(
+    120deg,
+    #caa97d 0%,
+    #caa97d 45%,
+    #fff8e1 50%,
+    #caa97d 55%,
+    #caa97d 100%
+  );
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: metallicShine 5s linear infinite;
+}
+
+@keyframes metallicShine {
+  0% {
+    background-position: 150% center;
+  }
+  100% {
+    background-position: -150% center;
+  }
+}
+
+.fastPacedShortTermEasily {
+  margin: 0;
+  font-weight: 800;
+  font-size: var(--font-size-base);
+  color: var(--color-white);
+  margin-bottom: 16px;
+}
+
+.learningPace {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.fastPacedShortTermEasilyContainer {
+  position: relative;
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  display: inline-block;
+  width: 100%;
+}
+
+.intensiveOnTheSurfacebutR {
+  margin: 0;
+  font-size: inherit;
+  padding-left: 24px;
+  line-height: 1.8;
+  color: var(--color-white);
+}
+
+.rushedInstructionThenYour {
+  margin-bottom: 12px;
+}
+
+.truth2Text {
+  color: white;
+  line-height: 1.4;
+  font-weight: 700;
+  font-size: 16px;
+  text-align: center;
+  margin-top: 24px;
+  width: 100%;
+}
+
+/* Content on the right side */
+.hogwartWavesParent {
+  flex: 1;
+  max-width: 50%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+}
+
+.hogwartWavesIcon {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  margin: 0 !important;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  max-width: 100%;
+  overflow: hidden;
+  max-height: 100%;
+  object-fit: cover;
+}
+
+.laptop {
+  height: 100%;
+  width: 100%;
+  max-width: 614px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pngimgcomLaptopPng101816 {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  object-fit: contain;
+}
+
+.imageIcons {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72%;
+  height: auto;
+  max-height: 76%;
+  object-fit: contain;
+  z-index: 2;
+}
+
+.hogwartsLaptopContainer {
+  position: absolute;
+  right: 5%;
+  bottom: 15%;
+  width: 40%;
+  height: auto;
+  z-index: 3;
+}
+
+.laptopIcon {
+  display: none;
+}
+
+/* Large Laptops and Desktops (1400px - 1920px) */
+@media screen and (max-width: 1920px) {
+  .truth2 {
+    padding: 50px 35px;
+    gap: 30px;
+  }
+  
+  .exclusiveAlumniNetwork {
+    font-size: 38px;
+  }
+}
+
+/* Medium Laptops (1200px - 1399px) */
+@media screen and (max-width: 1399px) {
+  .truth2 {
+    padding: 40px 30px;
+    gap: 25px;
+  }
+  
+  .exclusiveAlumniNetwork {
+    font-size: 34px;
+  }
+  
+  .fastPacedShortTermEasilyContainer {
+    font-size: 16px;
+  }
+  
+  .intensiveOnTheSurfacebutR {
+    padding-left: 20px;
+  }
+  
+  .alumniContent {
+    gap: 18px;
+  }
+}
+
+/* Small Laptops (992px - 1199px) */
+@media screen and (max-width: 1199px) {
+  .truth2 {
+    padding: 35px 25px;
+    gap: 20px;
+  }
+  
+  .exclusiveAlumniNetwork {
+    font-size: 30px;
+    line-height: 1.2;
+  }
+  
+  .fastPacedShortTermEasilyContainer {
+    font-size: 15px;
+  }
+  
+  .intensiveOnTheSurfacebutR {
+    padding-left: 18px;
+    line-height: 1.6;
+  }
+  
+  .alumniContent {
+    gap: 16px;
+  }
+  
+  .rushedInstructionThenYour {
+    margin-bottom: 8px;
+  }
+}
+
+/* Tablets and Small Laptops (768px - 991px) */
+@media screen and (max-width: 991px) {
+  .truth2 {
+    flex-direction: column;
+    padding: 35px 25px;
+    gap: 30px;
+    min-height: 700px;
+  }
+  
+  .alumniContent {
+    max-width: 100%;
+    width: 100%;
+    text-align: center;
+    align-items: center;
+  }
+  
+  .hogwartWavesParent {
+    max-width: 100%;
+    width: 100%;
+    height: 400px;
+    margin: 0;
+  }
+  
+  .hogwartWavesIcon {
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .exclusiveAlumniNetwork {
+    font-size: 32px;
+    text-align: center;
+    white-space: normal;
+  }
+  
+  .fastPacedShortTermEasilyContainer {
+    text-align: left;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .intensiveOnTheSurfacebutR {
+    padding-left: 20px;
+  }
+  
+  .pngimgcomLaptopPng101816 {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+}
+
+/* Large Tablets (600px - 767px) */
+@media screen and (max-width: 767px) {
+  .truth2 {
+    padding: 30px 20px;
+    gap: 25px;
+    min-height: 650px;
+  }
+  
+  .exclusiveAlumniNetwork {
+    font-size: 28px;
+  }
+  
+  .fastPacedShortTermEasilyContainer {
+    font-size: 14px;
+  }
+  
+  .intensiveOnTheSurfacebutR {
+    padding-left: 16px;
+  }
+  
+  .hogwartWavesParent {
+    height: 350px;
+  }
+  
+  .pngimgcomLaptopPng101816 {
+    max-width: 450px;
+  }
+}
+
+/* Mobile Phones (481px - 599px) */
+@media screen and (max-width: 599px) {
+  .truth2 {
+    padding: 25px 15px;
+    gap: 20px;
+    min-height: 600px;
+  }
+  
+  .exclusiveAlumniNetwork {
+    font-size: 26px;
+  }
+  
+  .fastPacedShortTermEasilyContainer {
+    font-size: 14px;
+  }
+  
+  .intensiveOnTheSurfacebutR {
+    padding-left: 14px;
+    line-height: 1.5;
+  }
+  
+  .rushedInstructionThenYour {
+    margin-bottom: 6px;
+  }
+  
+  .hogwartWavesParent {
+    height: 300px;
+  }
+  
+  .pngimgcomLaptopPng101816 {
+    max-width: 400px;
+  }
+}
+
+/* Small Mobile Phones (375px - 480px) */
+@media screen and (max-width: 480px) {
+  .truth2 {
+    padding: 20px 12px;
+    gap: 20px;
+    min-height: 550px;
+  }
+  
+  .exclusiveAlumniNetwork {
+    font-size: 24px;
+  }
+  
+  .fastPacedShortTermEasilyContainer {
+    font-size: 13px;
+  }
+  
+  .intensiveOnTheSurfacebutR {
+    padding-left: 12px;
+    line-height: 1.4;
+  }
+  
+  .hogwartWavesParent {
+    height: 250px;
+  }
+  
+  .pngimgcomLaptopPng101816 {
+    max-width: 320px;
+  }
+}
+
+/* Extra Small Mobile Phones (320px and below) */
+@media screen and (max-width: 374px) {
+  .truth2 {
+    padding: 15px 10px;
+    gap: 15px;
+    min-height: 500px;
+  }
+  
+  .exclusiveAlumniNetwork {
+    font-size: 22px;
+  }
+  
+  .fastPacedShortTermEasilyContainer {
+    font-size: 12px;
+  }
+  
+  .intensiveOnTheSurfacebutR {
+    padding-left: 10px;
+    line-height: 1.3;
+  }
+  
+  .rushedInstructionThenYour {
+    margin-bottom: 4px;
+  }
+  
+  .hogwartWavesParent {
+    height: 220px;
+  }
+  
+  .pngimgcomLaptopPng101816 {
+    max-width: 280px;
+  }
+}
+
+.laptopFrame {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Frame bezel is wider, so different % */
+.laptopScreen {
+  position: absolute;
+  top: 9%;
+  left: 13%; 
+  
+  width: 74%;
+  height: 76%;
+  overflow: hidden;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+@media screen and (max-width: 768px) {
+  .laptopScreen {
+    position: absolute;
+    top: 16.5%;
+    left: 13.5%;
+    width: 73%;
+    height: 64%;
+    overflow: hidden;
+    border-radius: 4px;
+    z-index: 2;
+    object-fit: contain;
+  }
+}
+
+.laptopVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+

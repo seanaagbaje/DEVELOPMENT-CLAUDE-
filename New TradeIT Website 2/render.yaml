@@ -1,0 +1,114 @@
+# render.yaml
+
+services:
+  # Backend - Docker Web Service
+  - type: web
+    name: tradeit-api
+    runtime: docker
+    dockerfilePath: ./Backend/Dockerfile
+    dockerContext: ./Backend
+    plan: standard  # $25/month - 2GB RAM, 1 CPU
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: FLASK_APP
+        value: app.py
+      - key: PORT
+        value: 5000
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        value: redis://red-d1ts1lk9c44c73ccnan0:6379
+      - key: CELERY_BROKER_URL
+        value: redis://red-d1ts1lk9c44c73ccnan0:6379/0
+      - key: CELERY_RESULT_BACKEND
+        value: redis://red-d1ts1lk9c44c73ccnan0:6379/0
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SENDGRID_API_KEY
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false
+      - key: ADMIN_USERNAME
+        value: admin@tradeitsolutions.com
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://tradeit-frontend.onrender.com
+    healthCheckPath: /health
+    scaling:
+      minInstances: 1
+      maxInstances: 3
+      targetMemoryPercent: 85
+      targetCPUPercent: 80
+
+  # Frontend - Static Site (Free)
+  - type: web
+    name: tradeit-frontend
+    runtime: static
+    rootDir: ./Frontend
+    buildCommand: |
+      npm ci
+      npm run build
+    staticPublishPath: ./build
+    envVars:
+      - key: NODE_VERSION
+        value: 18.17.0
+      - key: REACT_APP_API_URL
+        value: https://tradeit-api.onrender.com
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /static/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+  # Celery Worker
+  - type: worker
+    name: tradeit-celery
+    runtime: docker
+    dockerfilePath: ./Backend/Dockerfile
+    dockerContext: ./Backend
+    dockerCommand: celery -A app.celery worker --loglevel=info --concurrency=3
+    plan: standard  # $25/month - 2GB RAM, 1 CPU
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: FLASK_APP
+        value: app.py
+      - key: DATABASE_URL
+        sync: false
+      - key: CELERY_BROKER_URL
+        sync: false
+      - key: CELERY_RESULT_BACKEND
+        sync: false
+      - key: SECRET_KEY
+        sync: false
+      - key: SENDGRID_API_KEY
+        sync: false
+
+  # Redis for Celery (Key-Value store)
+  - type: keyvalue
+    name: tradeit-redis
+    plan: starter  # $10/month - 256MB RAM
+    maxmemoryPolicy: allkeys-lru
+    ipAllowList: []
+
+# Database Configuration (separate from services)
+databases:
+  # PostgreSQL Database
+  - name: tradeit-db
+    databaseName: tradeitdb
+    user: tradeituser
+    plan: basic-1gb  # $19/month + storage
+    # Note: storage is set separately in the Render dashboard after creation
+    # For budgeting: 15GB storage = $4.50/month extra
+    ipAllowList: []

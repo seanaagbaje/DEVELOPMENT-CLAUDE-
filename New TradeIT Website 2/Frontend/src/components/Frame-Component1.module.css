@@ -1,0 +1,65 @@
+.tradeItIlogo2 {
+  width: 158.6px;
+  height: 42.6px;
+  position: relative;
+  object-fit: cover;
+}
+.wwwtradeitsolutionscom {
+  margin: 0;
+  align-self: stretch;
+  position: relative;
+  font-size: inherit;
+  font-weight: 500;
+  font-family: inherit;
+}
+.tradeItIlogo2Parent {
+  width: 289.3px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 19.4px;
+}
+.copyrightIcon {
+  width: 24.1px;
+  height: 24.1px;
+  position: relative;
+  object-fit: cover;
+}
+.copyrightWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 1.7px 0 0;
+}
+.tradeitSolutionsLlc {
+  margin: 0;
+  position: relative;
+  font-size: inherit;
+  font-weight: 500;
+  font-family: inherit;
+  white-space: pre-wrap;
+}
+.frameGroup,
+.frameParent {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 5.9px;
+}
+.frameParent {
+  flex-direction: column;
+  gap: 26.7px;
+  text-align: left;
+  font-size: 20.7px;
+  color: var(--color-white);
+  font-family: var(--font-plus-jakarta-sans);
+}
+@media screen and (max-width: 1500px) {
+  .tradeitSolutionsLlc,
+  .wwwtradeitsolutionscom {
+    font-size: 17px;
+  }
+}

@@ -1,0 +1,125 @@
+.whatIsYour {
+  position: absolute;
+  top: 0px;
+  left: 20px;
+  line-height: var(--font-size-21xl);
+  font-weight: 500;
+  z-index: 2;
+}
+.yourAnswerHere {
+  position: relative;
+  line-height: var(--font-size-xl);
+  font-weight: 500;
+  display: inline-block;
+  min-width: 106px;
+}
+.fillHere {
+  position: absolute;
+  top: 35.6px;
+  left: 0px;
+  border-radius: var(--br-8xs);
+  background-color: var(--color-gray-800);
+  width: 1488px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: var(--padding-3xl-3) var(--padding-xl) var(--padding-3xl-8);
+  box-sizing: border-box;
+  max-width: 100%;
+  z-index: 2;
+  font-size: var(--font-size-xs);
+  color: var(--color-dimgray);
+}
+.whatIsYourFathersNameParent {
+  height: 99.6px;
+  flex: 1;
+  position: relative;
+  max-width: 100%;
+}
+.frameContainer {
+  align-self: stretch;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 0px var(--padding-xs) 0px var(--padding-3xs);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.frameChild {
+  align-self: stretch;
+  height: 62px;
+  padding: var(--padding-8xl) 0px;
+  box-sizing: border-box;
+}
+.frameDiv {
+  width: 174px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: var(--padding-3xs);
+  box-sizing: border-box;
+  cursor: pointer;
+  z-index: 2;
+}
+.frameWrapper1 {
+  width: 174px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: var(--padding-3xs);
+  box-sizing: border-box;
+  cursor: pointer;
+  z-index: 1;
+}
+.frameGroup {
+  align-self: stretch;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--gap-xl);
+}
+.frameParent {
+  width: 1510px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--gap-25xl);
+  max-width: 100%;
+}
+.frameWrapper {
+  align-self: stretch;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0px var(--padding-xl) 0px var(--padding-3xl);
+  box-sizing: border-box;
+  max-width: 100%;
+  text-align: left;
+  font-size: var(--font-size-sm);
+  color: var(--color-white);
+  font-family: var(--font-inter);
+}
+
+@media screen and (max-width: 850px) {
+  .frameChild {
+    padding-left: var(--padding-xl);
+    padding-right: var(--padding-xl);
+    box-sizing: border-box;
+  }
+
+  .frameGroup {
+    flex-wrap: wrap;
+  }
+}
+@media screen and (max-width: 450px) {
+  .frameParent {
+    gap: var(--gap-3xl);
+  }
+}

@@ -1,0 +1,167 @@
+/* Basic styles for the application */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+    monospace;
+}
+
+.input-auth {
+  background-color: rgba(0, 0, 0, 0);
+  border: 1px solid;
+
+  font-size: 1rem;
+  font-weight: 500;
+  color: white;
+  padding: 1rem;
+  width: 100%;
+  outline: none;
+  background-clip: padding-box;
+  border-image: linear-gradient(
+      to right,
+      rgba(85, 88, 185, 0.5),
+      rgba(248, 221, 255, 0.5)
+    )
+    1;
+}
+
+.input-auth::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.input-auth:focus {
+  border-color: transparent;
+  box-shadow: 0 0 0 1px rgba(85, 88, 185, 0.4);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+   /* Prevent over-scrolling (bounce effect) */
+  background-color: rgba(6, 7, 42, 0.5); /* Change this to your preferred background color */
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(243, 244, 246, 0.5);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #3b82f6, #6366f1);
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #2563eb, #4f46e5);
+}
+
+@keyframes animate-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-in {
+  animation: animate-in 0.3s ease-out;
+}
+
+@keyframes slide-in-from-bottom {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.slide-in-from-bottom {
+  animation: slide-in-from-bottom 0.5s ease-out;
+}
+
+@keyframes slide-in-from-top {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.slide-in-from-top {
+  animation: slide-in-from-top 0.3s ease-out;
+}
+
+@keyframes zoom-in-95 {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.zoom-in-95 {
+  animation: zoom-in-95 0.3s ease-out;
+}
+
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+@media (max-width: 1024px) {
+  .slide-in-from-bottom {
+    animation: slide-in-from-bottom-mobile 0.4s ease-out;
+  }
+}
+
+@keyframes slide-in-from-bottom-mobile {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

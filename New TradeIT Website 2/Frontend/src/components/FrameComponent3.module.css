@@ -1,0 +1,150 @@
+.charts {
+  width: 22.7px;
+  position: relative;
+  line-height: 2.9px;
+  font-weight: 600;
+  display: inline-block;
+}
+.forex {
+  width: 43.6px;
+  height: 16.2px;
+  border-radius: var(--br-2xs-3);
+  background-color: var(--color-lavender);
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: var(--padding-6xs-7) var(--padding-2xs-4) var(--padding-6xs-7)
+    var(--padding-2xs-5);
+  box-sizing: border-box;
+  z-index: 2;
+}
+.chartDivination {
+  width: 124.5px;
+  position: relative;
+  display: inline-block;
+  color: var(--color-white);
+  text-align: left;
+  flex-shrink: 0;
+  z-index: 1;
+}
+.forexChartsDetails {
+  width: 124.5px;
+  height: 42.2px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--gap-2xs-4);
+  z-index: 3;
+  text-align: center;
+  color: var(--color-midnightblue-100);
+}
+.learnToRead {
+  height: 43.6px;
+  width: 151.7px;
+  position: relative;
+  letter-spacing: 0.02em;
+  line-height: 14.5px;
+  display: inline-block;
+}
+.chartsDescription {
+  width: 151.7px;
+  height: 54px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 0px 0px var(--padding-2xs-4);
+  box-sizing: border-box;
+  z-index: 1;
+  font-size: var(--font-size-4xs-5);
+}
+.emptyForexEnrollment {
+  width: 77.3px;
+  height: 15.6px;
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.ofStudentsAre {
+  width: 116.8px;
+  position: relative;
+  font-size: var(--font-size-7xs);
+  letter-spacing: 0.02em;
+  line-height: var(--font-size-7xs);
+  display: inline-block;
+  flex-shrink: 0;
+}
+.forexEnrollment {
+  width: 116.8px;
+  height: 27.4px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--gap-7xs-8);
+  z-index: 2;
+  font-size: var(--font-size-xl-5);
+}
+.forexChartsItem {
+  width: 144.5px;
+  height: 142px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--gap-3xs-2);
+}
+.forexChartsItems {
+  height: 146.6px;
+  width: 144.5px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 0px 0px var(--padding-8xs-6);
+  box-sizing: border-box;
+  z-index: 2;
+}
+.frameChild {
+  height: 151.3px;
+  width: 185.5px;
+  position: relative;
+  border-radius: var(--br-2xl-4);
+  overflow: hidden;
+  flex-shrink: 0;
+  object-fit: cover;
+  z-index: 1;
+}
+.frameItem {
+  width: 14.9px;
+  position: relative;
+  background-color: var(--color-gainsboro);
+  height: 14.9px;
+  display: none;
+}
+.forexChartsItemsParent {
+  height: 200.9px;
+  width: 398.3px;
+  border-radius: var(--br-10xl-9);
+  background-color: var(--color-gray-1200);
+  border: 1.7px solid var(--color-gray-300);
+  box-sizing: border-box;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: var(--padding-4xl-1) var(--padding-4xl-1) var(--padding-4xl-1)
+    var(--padding-7xl-9);
+  gap: var(--gap-mini-9);
+  z-index: 2;
+  text-align: left;
+  font-size: var(--font-size-6xs-1);
+  color: var(--color-white);
+  font-family: var(--font-manrope);
+}

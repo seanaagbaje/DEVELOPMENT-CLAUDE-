@@ -1,0 +1,406 @@
+/* ---------- Logo ---------- */
+.tradeItIlogo1 {
+  align-self: stretch;
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+  height: 91px;
+  flex-shrink: 0;
+  object-fit: contain; /* Changed from 'cover' to 'contain' to prevent cutoff */
+}
+.logo {
+  width: 261px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: var(--padding-3xs);
+  box-sizing: border-box;
+  cursor: pointer;
+  min-width: 100px;
+}
+
+/* ---------- Navigation Links ---------- */
+.home {
+  position: relative;
+  letter-spacing: 0.02em;
+  color: whitesmoke;
+}
+.homeButton {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.homeLink {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: var(--padding-3xs);
+  cursor: pointer;
+}
+.navigation {
+  margin: 0;
+  width: 507px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: var(--padding-xl) 0px;
+  box-sizing: border-box;
+  gap: var(--gap-13xl);
+  max-width: 100%;
+  text-align: left;
+  font-size: var(--font-size-xl);
+  color: var(--color-darkslategray-300);
+  font-family: var(--font-plus-jakarta-sans);
+  justify-content: center;
+}
+
+/* ---------- Header Buttons ---------- */
+.headerButtons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.buttonText {
+  position: relative;
+  line-height: var(--font-size-lg);
+  font-weight: 500;
+  text-align: center;
+}
+.login {
+  height: 43px;
+  width: 127px;
+  border-radius: var(--br-5xl);
+  border: 1px solid var(--color-darkslategray-600);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.signUp {
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  background-color: var(--color-mediumslateblue-200);
+  height: 43px;
+  width: 127px;
+  border-radius: var(--br-5xl);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.signUp:hover {
+  background-color: var(--color-mediumslateblue-100);
+}
+
+/* ---------- Header Container ---------- */
+.header {
+  margin: 0 !important;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 100%;
+  z-index: 1000;
+  text-align: center;
+  font-size: var(--font-size-xs);
+  color: var(--color-white);
+  font-family: var(--font-plus-jakarta-sans);
+  box-sizing: border-box;
+  padding: 5px 20px;
+  margin-bottom: 40px;
+  background-color: rgba(23, 23, 35, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.07);
+}
+.header.scrolled {
+  background-color: rgba(23, 23, 35, 0.85);
+}
+.active {
+  border-bottom: 2px solid #7b61ff;
+  color: #7b61ff;
+  font-weight: bold;
+}
+
+/* ---------- Hamburger Button & Mobile Nav ---------- */
+.menuButton {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 21px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1200;
+}
+.menuButton span {
+  width: 100%;
+  height: 3px;
+  background: #fff;
+  border-radius: 3px;
+  transition: all 0.3s linear;
+}
+.mobileNav {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(23, 23, 35, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 1100;
+  transform: translateY(-100%);
+  transition: transform 0.3s ease-in-out;
+}
+.mobileNav.open {
+  transform: translateY(0);
+}
+.mobileNavContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 20px;
+}
+.mobileLink {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 0;
+  cursor: pointer;
+  width: 100%;
+  max-width: 200px;
+  text-align: center;
+}
+.mobileLinkText {
+  font-size: 18px;
+  letter-spacing: 0.02em;
+}
+.mobileButtonsContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin-top: 30px;
+  width: 100%;
+  max-width: 200px;
+}
+.mobileButton {
+  width: 100%;
+  height: 50px;
+  border-radius: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+.mobileButton:first-child {
+  background-color: transparent;
+  border: 1px solid var(--color-darkslategray-600);
+  color: white;
+}
+.mobileButton:last-child {
+  background-color: var(--color-mediumslateblue-200);
+  border: none;
+  color: white;
+}
+.mobileButton:last-child:hover {
+  background-color: var(--color-mediumslateblue-100);
+}
+.mobileButtonText {
+  font-size: 16px;
+  line-height: 21px;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* ---------- Breakpoints ---------- */
+
+/* Large screens (desktops) */
+@media screen and (max-width: 1440px) {
+  .header {
+    padding: 5px 30px;
+  }
+  .navigation {
+    width: 450px;
+    gap: 24px;
+    justify-content: center;
+  }
+  .logo {
+    width: 220px;
+  }
+  .tradeItIlogo1 {
+    height: 80px;
+  }
+}
+
+/* Responsive tweak for smaller laptops 1200 px – 1300 px  */
+@media screen and (min-width: 1200px) and (max-width: 1400px) {
+  /* Slightly tighten nav so buttons gain space */
+  .navigation {
+    width: 420px;   /* narrower nav */
+    gap: 18px;      /* same internal gap */
+    /* creates extra room on the right */
+  }
+
+  /* Add extra breathing-room before the buttons */
+  .headerButtons {
+    margin-left: 32px; /* pushes buttons away from “Careers” link */
+  }
+}
+
+/* Medium screens (laptops) */
+@media screen and (max-width: 1200px) {
+  .header {
+    padding: 5px 20px;
+  }
+  .navigation {
+    width: 400px;
+    gap: 16px;
+  }
+  .home {
+    font-size: 16px;
+  }
+  .login,
+  .signUp {
+    width: 110px;
+  }
+  .logo {
+    width: 180px;
+  }
+  .tradeItIlogo1 {
+    height: 70px;
+  }
+}
+
+/* Small screens (small laptops/tablets) */
+@media screen and (max-width: 992px) {
+  .header {
+    padding: 5px 15px;
+  }
+  .navigation {
+    width: 350px;
+    gap: 10px;
+  }
+  .home {
+    font-size: 14px;
+  }
+  .login,
+  .signUp {
+    width: 100px;
+    height: 40px;
+  }
+  .buttonText {
+    font-size: 11px;
+  }
+  .logo {
+    width: 160px;
+  }
+  .tradeItIlogo1 {
+    height: 60px;
+  }
+}
+
+/* Tablets */
+@media screen and (max-width: 768px) {
+  .navigation {
+    display: none;
+  }
+  .menuButton {
+    display: flex;
+  }
+  .mobileNav {
+    display: block;
+  }
+  .header {
+    justify-content: space-between;
+    padding: 5px 15px;
+  }
+  .logo {
+    width: 140px;
+  }
+  .tradeItIlogo1 {
+    height: 50px;
+  }
+  .menuButton.open span:first-child {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+  .menuButton.open span:nth-child(2) {
+    opacity: 0;
+  }
+  .menuButton.open span:last-child {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+}
+
+/* Mobile phones */
+@media screen and (max-width: 576px) {
+  .header {
+    padding: 5px 10px;
+  }
+  .logo {
+    width: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+  }
+  .tradeItIlogo1 {
+    height: 45px;
+    width: auto;
+    max-height: 45px;
+    object-position: center;
+  }
+  .headerButtons {
+    display: none;
+  }
+  .mobileNavContent .mobileLink {
+    margin: 8px 0;
+  }
+  .mobileButtonsContainer {
+    margin-top: 25px;
+  }
+}
+
+/* Very small mobile phones */
+@media screen and (max-width: 375px) {
+  .logo {
+    width: 100px;
+    padding: 3px;
+    margin-right: 5px;
+  }
+  .tradeItIlogo1 {
+    height: 38px;
+    max-width: 95px;
+  }
+  .mobileButtonText {
+    font-size: 14px;
+  }
+  .mobileButton {
+    height: 45px;
+  }
+  .header {
+    padding: 5px 8px;
+  }
+}

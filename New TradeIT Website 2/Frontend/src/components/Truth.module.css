@@ -1,0 +1,684 @@
+.truth3 {
+  width: 100%;
+  min-height: 500px;
+  border-radius: var(--br-xl);
+  background-color: var(--color-gray-1400);
+  border: 2px solid var(--color-darkslategray-500);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 60px 40px;
+  gap: 40px;
+  text-align: left;
+  font-size: var(--font-size-21xl);
+  color: var(--color-white);
+  font-family: var(--font-manrope);
+  overflow: hidden;
+  position: relative;
+}
+
+.alumniContent {
+  flex: 1;
+  max-width: 45%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 24px;
+  z-index: 1;
+}
+
+
+
+
+  .exclusiveAlumniNetwork {
+    margin: 0;
+    width: 100%;
+  position: relative;
+  font-size: 40px;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  font-weight: 400;
+  font-family: inherit;
+    background: linear-gradient(
+      120deg,
+      #caa97d 0%,
+      #caa97d 45%,
+      #fff8e1 50%,
+      #caa97d 55%,
+      #caa97d 100%
+    );
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: metallicShine 5s linear infinite;
+  }
+
+  @keyframes metallicShine {
+    0% {
+      background-position: 150% center;
+    }
+    100% {
+      background-position: -150% center;
+    }
+  }
+
+
+
+.fastPacedShortTermEasily {
+  margin: 0;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.learningPace {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.fastPacedShortTermEasilyContainer {
+  position: relative;
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 500;
+  font-family: var(--font-inter);
+  display: inline-block;
+  width: 100%;
+}
+
+.intensiveOnTheSurfacebutR {
+  margin: 0;
+  font-size: inherit;
+  padding-left: 24px;
+  line-height: 1.8;
+}
+
+.rushedInstructionThenYour {
+  margin-bottom: 12px;
+}
+
+/* Content on the right side */
+.hogwartsContent {
+  flex: 1;
+  max-width: 55%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.hogwartWavesIcon {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  margin: 0 !important;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  max-width: 100%;
+  overflow: hidden;
+  max-height: 100%;
+  object-fit: cover;
+}
+
+.laptop1 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+
+.hogwartsLaptopContent {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pngimgcomLaptopPng101816 {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  object-fit: contain;
+}
+
+.imageIcon1 {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72%;
+  height: auto;
+  max-height: 76%;
+  object-fit: contain;
+  z-index: 2;
+}
+
+/* Laptop details card */
+.hogwartsLaptopDetails {
+  position: absolute;
+  right: 5%;
+  bottom: 15%;
+  width: 40%;
+  height: auto;
+  z-index: 3;
+}
+
+.hogwartsLaptopDetailsInner {
+  background-color: rgba(39, 39, 53, 0.9);
+  border-radius: 8px;
+  padding: 14px;
+  width: 100%;
+}
+
+.forexParent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.forex {
+  display: flex;
+  align-items: center;
+  background-color: #1a4fda;
+  border-radius: 4px;
+  padding: 2px 8px;
+  width: fit-content;
+}
+
+.fundamentals {
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.tradingInitiation {
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.hogwartsLaptopDescription {
+  margin-top: 6px;
+}
+
+.graspEssentialStock {
+  color: #b3b3b3;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.hogwartsLaptopEmpty {
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.ofStudentsAre {
+  color: #b3b3b3;
+  font-size: 10px;
+  margin-top: 2px;
+}
+
+.hogwartsLaptopDetailsChild {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.hogwartsLaptopDetailsItem {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #1a4fda 36.04%, transparent 36.04%);
+}
+
+/* Large Laptops and Desktops (1400px - 1920px) */
+@media screen and (max-width: 1920px) {
+  .truth3 {
+    padding: 50px 35px;
+    gap: 30px;
+  }
+  
+  .exclusiveAlumniNetwork {
+    font-size: 38px;
+  }
+}
+
+/* Medium Laptops (1200px - 1399px) */
+@media screen and (max-width: 1399px) {
+  .truth3 {
+    padding: 40px 30px;
+    gap: 25px;
+  }
+  
+  .exclusiveAlumniNetwork {
+    font-size: 34px;
+  }
+  
+  .fastPacedShortTermEasilyContainer {
+    font-size: 16px;
+  }
+  
+  .intensiveOnTheSurfacebutR {
+    padding-left: 20px;
+  }
+  
+  .alumniContent {
+    gap: 18px;
+  }
+  
+  .hogwartsLaptopDetails {
+    bottom: 22%;
+  }
+  
+  .tradingInitiation {
+    font-size: 14px;
+  }
+  
+  .graspEssentialStock {
+    font-size: 11px;
+  }
+}
+
+/* Small Laptops (992px - 1199px) */
+@media screen and (max-width: 1199px) {
+  .truth3 {
+    padding: 35px 25px;
+    gap: 20px;
+  }
+  
+  .exclusiveAlumniNetwork {
+    font-size: 30px;
+    line-height: 1.2;
+  }
+  
+  .fastPacedShortTermEasilyContainer {
+    font-size: 15px;
+  }
+  
+  .intensiveOnTheSurfacebutR {
+    padding-left: 18px;
+    line-height: 1.6;
+  }
+  
+  .alumniContent {
+    gap: 16px;
+  }
+  
+  .hogwartsLaptopDetails {
+    bottom: 20%;
+    width: 42%;
+  }
+  
+  .fundamentals {
+    font-size: 10px;
+  }
+  
+  .tradingInitiation {
+    font-size: 13px;
+  }
+  
+  .graspEssentialStock {
+    font-size: 10px;
+  }
+  
+  .rushedInstructionThenYour {
+    margin-bottom: 8px;
+  }
+}
+
+/* Tablets and Small Laptops (768px - 991px) */
+@media screen and (max-width: 991px) {
+  .truth3 {
+    flex-direction: column-reverse;
+    padding: 35px 25px;
+    gap: 30px;
+    min-height: 700px;
+  }
+  
+  .alumniContent {
+    max-width: 100%;
+    width: 100%;
+    text-align: center;
+    align-items: center;
+  }
+  
+  .hogwartsContent {
+    max-width: 100%;
+    width: 100%;
+    height: 400px;
+  }
+  
+  .hogwartWavesIcon {
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .exclusiveAlumniNetwork {
+    font-size: 32px;
+    text-align: center;
+  }
+  
+  .fastPacedShortTermEasilyContainer {
+    text-align: left;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .intensiveOnTheSurfacebutR {
+    padding-left: 20px;
+  }
+  
+  .pngimgcomLaptopPng101816 {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  
+  .hogwartsLaptopDetails {
+    bottom: 22%;
+    width: 40%;
+  }
+}
+
+/* Large Tablets (600px - 767px) */
+@media screen and (max-width: 767px) {
+  .truth3 {
+    padding: 30px 20px;
+    gap: 25px;
+    min-height: 650px;
+  }
+  
+  .exclusiveAlumniNetwork {
+    font-size: 28px;
+  }
+  
+  .fastPacedShortTermEasilyContainer {
+    font-size: 14px;
+  }
+  
+  .intensiveOnTheSurfacebutR {
+    padding-left: 16px;
+  }
+  
+  .hogwartsContent {
+    height: 350px;
+  }
+  
+  .pngimgcomLaptopPng101816 {
+    max-width: 450px;
+  }
+  
+  .hogwartsLaptopDetails {
+    bottom: 20%;
+    width: 45%;
+  }
+  
+  .hogwartsLaptopDetailsInner {
+    padding: 10px;
+  }
+  
+  .fundamentals {
+    font-size: 9px;
+  }
+  
+  .tradingInitiation {
+    font-size: 12px;
+  }
+  
+  .graspEssentialStock {
+    font-size: 9px;
+  }
+}
+
+/* Mobile Phones (481px - 599px) */
+@media screen and (max-width: 599px) {
+  .truth3 {
+    padding: 25px 15px;
+    gap: 20px;
+    min-height: 600px;
+  }
+  
+  .exclusiveAlumniNetwork {
+    font-size: 26px;
+  }
+  
+  .fastPacedShortTermEasilyContainer {
+    font-size: 14px;
+  }
+  
+  .intensiveOnTheSurfacebutR {
+    padding-left: 14px;
+    line-height: 1.5;
+  }
+  
+  .rushedInstructionThenYour {
+    margin-bottom: 6px;
+  }
+  
+  .hogwartsContent {
+    height: 300px;
+  }
+  
+  .pngimgcomLaptopPng101816 {
+    max-width: 400px;
+  }
+  
+  .hogwartsLaptopDetails {
+    bottom: 18%;
+    width: 50%;
+  }
+  
+  .fundamentals {
+    font-size: 8px;
+  }
+  
+  .tradingInitiation {
+    font-size: 11px;
+  }
+  
+  .graspEssentialStock {
+    font-size: 8px;
+    line-height: 1.3;
+  }
+  
+  .hogwartsLaptopEmpty {
+    font-size: 11px;
+  }
+  
+  .ofStudentsAre {
+    font-size: 7px;
+  }
+}
+
+/* Small Mobile Phones (375px - 480px) */
+@media screen and (max-width: 480px) {
+  .truth3 {
+    padding: 20px 12px;
+    gap: 20px;
+    min-height: 550px;
+  }
+  
+  .exclusiveAlumniNetwork {
+    font-size: 24px;
+  }
+  
+  .fastPacedShortTermEasilyContainer {
+    font-size: 13px;
+  }
+  
+  .intensiveOnTheSurfacebutR {
+    padding-left: 12px;
+    line-height: 1.4;
+  }
+  
+  .hogwartsContent {
+    height: 250px;
+  }
+  
+  .pngimgcomLaptopPng101816 {
+    max-width: 320px;
+  }
+  
+  .hogwartsLaptopDetails {
+    bottom: 15%;
+    width: 55%;
+  }
+  
+  .fundamentals {
+    font-size: 7px;
+  }
+  
+  .tradingInitiation {
+    font-size: 10px;
+    margin-top: 2px;
+  }
+  
+  .graspEssentialStock {
+    font-size: 7px;
+    line-height: 1.2;
+  }
+  
+  .hogwartsLaptopEmpty {
+    font-size: 10px;
+    margin-top: 4px;
+  }
+  
+  .hogwartsLaptopDetailsInner {
+    padding: 8px;
+  }
+  
+  .forexParent {
+    gap: 3px;
+  }
+}
+
+/* Extra Small Mobile Phones (320px and below) */
+@media screen and (max-width: 374px) {
+  .truth3 {
+    padding: 15px 10px;
+    gap: 15px;
+    min-height: 500px;
+  }
+  
+  .exclusiveAlumniNetwork {
+    font-size: 22px;
+  }
+  
+  .fastPacedShortTermEasilyContainer {
+    font-size: 12px;
+  }
+  
+  .intensiveOnTheSurfacebutR {
+    padding-left: 10px;
+    line-height: 1.3;
+  }
+  
+  .rushedInstructionThenYour {
+    margin-bottom: 4px;
+  }
+  
+  .hogwartsContent {
+    height: 220px;
+  }
+  
+  .pngimgcomLaptopPng101816 {
+    max-width: 280px;
+  }
+  
+  .hogwartsLaptopDetails {
+    bottom: 12%;
+    width: 60%;
+  }
+  
+  .fundamentals {
+    font-size: 6px;
+  }
+  
+  .tradingInitiation {
+    font-size: 9px;
+  }
+  
+  .graspEssentialStock {
+    font-size: 6px;
+    line-height: 1.1;
+  }
+  
+  .hogwartsLaptopEmpty {
+    font-size: 9px;
+  }
+  
+  .ofStudentsAre {
+    font-size: 6px;
+  }
+  
+  .hogwartsLaptopDetailsChild {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+
+.laptopFrame {            /* renamed for clarity */
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* % values = inner‑bezel offsets for THIS frame */
+.laptopScreen {
+  position: absolute;
+  top: 9%;
+  left: 13.5%; 
+  
+  width: 73%;
+  height: 76%;
+  overflow: hidden;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+@media screen and (max-width: 768px) {
+  .laptopScreen {
+    position: absolute;
+    top: 16.5%;
+    left: 13.5%;
+    width: 73%;
+    height: 64%;
+    overflow: hidden;
+    border-radius: 2px;
+    z-index: 2;
+    object-fit: contain;
+  }
+}
+
+.laptopVideo {
+  width: 90%;
+  height: 100%;
+  object-fit: contain;
+}
+
+

@@ -1,0 +1,6 @@
+.qodo
+echo ".env" >> .gitignore
+echo ".env.*" >> .gitignore
+echo "logs/" >> .gitignore
+echo "venv/" >> .gitignore
+/venv

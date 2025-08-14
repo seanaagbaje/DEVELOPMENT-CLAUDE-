@@ -1,0 +1,458 @@
+
+
+
+  .theHarshTruth1 {
+    margin: 0;
+  align-self: stretch;
+  height: 78px;
+  position: relative;
+  text-align: center;
+  display: inline-block;
+    background: linear-gradient(
+      120deg,
+      #caa97d 0%,
+      #caa97d 45%,
+      #fff8e1 50%,
+      #caa97d 55%,
+      #caa97d 100%
+    );
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: metallicShine 8s linear infinite;
+  }
+
+  @keyframes metallicShine {
+    0% {
+      background-position: 150% center;
+    }
+    100% {
+      background-position: -150% center;
+    }
+  }
+
+
+
+.onlineVideoPlatforms {
+  position: absolute;
+  top: calc(50% - 94.9px);
+  left: calc(50% - 679.15px);
+}
+.aBlackHole {
+  margin: 0;
+}
+.youreLeftPiecingTogetherA {
+  white-space: nowrap;
+  margin-bottom: 0px;
+}
+.endlessVideosNoStructure {
+  margin: 0;
+  font-size: inherit;
+  padding-left: var(--padding-2xl);
+}
+.aBlackHoleContainer {
+  position: absolute;
+  top: calc(50% - 54.9px);
+  left: calc(50% - 679.15px);
+  font-size: var(--font-size-base);
+  letter-spacing: 0.01em;
+  line-height: var(--font-size-17xl);
+  font-family: var(--font-inter);
+}
+.differenceList {
+  height: 103.8px;
+  width: 618.3px;
+  position: relative;
+}
+.difference1 {
+  align-self: stretch;
+  height: 245px;
+  border-radius: var(--br-mini);
+  background-color: var(--color-gray-1300);
+  border: 1px solid var(--color-gray-300);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--padding-51xl) var(--padding-xl) var(--padding-50xl);
+}
+.selfPacedOnlineCourses {
+  position: absolute;
+  top: calc(50% - 92.9px);
+  left: calc(50% - 679.15px);
+}
+.only8OfStudentsFinishThe {
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  padding-left: var(--padding-2xl);
+}
+.only8OfContainer {
+  position: absolute;
+  top: calc(50% - 49.9px);
+  left: calc(50% - 679.15px);
+  font-size: var(--font-size-base);
+  line-height: var(--font-size-17xl);
+  font-weight: 500;
+}
+.bootcamps {
+  position: absolute;
+  top: calc(50% - 88.9px);
+  left: calc(50% - 684.15px);
+}
+.theyreTooFastTooRushed {
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  padding-left: var(--padding-5xl);
+}
+.theyreTooFastContainer {
+  position: absolute;
+  top: calc(50% - 41.9px);
+  left: calc(50% - 679.15px);
+  font-size: var(--font-size-lg);
+  line-height: var(--font-size-17xl);
+  font-weight: 500;
+}
+.theHarshTruth {
+  width: 1488px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: var(--padding-sm) 0px;
+  box-sizing: border-box;
+  gap: var(--gap-26xl);
+  text-align: left;
+  font-size: var(--font-size-5xl);
+  color: var(--color-white);
+  font-family: var(--font-manrope);
+}
+
+/* Large Laptops and Desktops (1440px - 1600px) */
+@media screen and (max-width: 1600px) {
+  .theHarshTruth {
+    width: 90%;
+    gap: 40px;
+  }
+  
+  .differenceList {
+    width: 90%;
+    height: auto;
+    position: relative;
+  }
+  
+  .difference1 {
+    height: auto;
+    min-height: 220px;
+    padding: 40px 30px;
+  }
+  
+  .onlineVideoPlatforms,
+  .selfPacedOnlineCourses,
+  .bootcamps {
+    position: relative;
+    top: auto;
+    left: auto;
+    display: block;
+    margin-bottom: 15px;
+  }
+  
+  .aBlackHoleContainer,
+  .only8OfContainer,
+  .theyreTooFastContainer {
+    position: relative;
+    top: auto;
+    left: auto;
+    display: block;
+    margin-top: 10px;
+  }
+}
+
+/* Medium Laptops (1225px - 1440px) */
+@media screen and (max-width: 1525px) {
+  .theHarshTruth1 {
+    font-size: var(--font-size-19xl);
+    line-height: var(--font-size-45xl);
+    height: auto;
+  }
+
+  .theHarshTruth {
+    gap: var(--gap-3xl);
+    width: 85%;
+  }
+  
+  .difference1 {
+    padding: 35px 25px;
+  }
+}
+
+/* Small Laptops (1024px - 1224px) */
+@media screen and (max-width: 1225px) {
+  .theHarshTruth1 {
+    font-size: var(--font-size-10xl);
+    line-height: var(--font-size-29xl);
+    margin-bottom: 20px;
+    height: auto;
+  }
+
+  .onlineVideoPlatforms,
+  .selfPacedOnlineCourses,
+  .bootcamps {
+    font-size: var(--font-size-lgi);
+    line-height: var(--font-size-7xl);
+    margin-bottom: 10px;
+  }
+  
+  .aBlackHoleContainer,
+  .only8OfContainer,
+  .theyreTooFastContainer {
+    font-size: var(--font-size-sm);
+    line-height: 1.8;
+  }
+  
+  .differenceList {
+    width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+  
+  .difference1 {
+    padding: 30px 20px;
+    margin-bottom: 20px;
+  }
+  
+  .endlessVideosNoStructure,
+  .only8OfStudentsFinishThe,
+  .theyreTooFastTooRushed {
+    padding-left: 15px;
+  }
+  
+  .theHarshTruth {
+    width: 90%;
+    gap: 25px;
+    padding: 10px 0;
+  }
+}
+
+/* Tablets and iPads (768px - 1023px) */
+@media screen and (max-width: 1024px) {
+  .theHarshTruth1 {
+    font-size: var(--font-size-8xl);
+    line-height: 1.4;
+    text-align: center;
+    margin-bottom: 25px;
+  }
+  
+  .differenceList {
+    width: 95%;
+    padding: 0 15px;
+  }
+  
+  .difference1 {
+    padding: 25px 15px;
+    margin-bottom: 25px;
+  }
+  
+  .onlineVideoPlatforms,
+  .selfPacedOnlineCourses,
+  .bootcamps {
+    font-size: var(--font-size-lg);
+    line-height: 1.5;
+    margin-bottom: 15px;
+    text-align: left;
+  }
+  
+  .aBlackHoleContainer,
+  .only8OfContainer,
+  .theyreTooFastContainer {
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+  }
+  
+  .endlessVideosNoStructure,
+  .only8OfStudentsFinishThe,
+  .theyreTooFastTooRushed {
+    padding-left: 15px;
+  }
+  
+  .youreLeftPiecingTogetherA {
+    white-space: normal;
+    margin-bottom: 10px;
+  }
+  
+  .theHarshTruth {
+    width: 95%;
+    gap: 30px;
+    padding: 15px 0;
+  }
+}
+
+/* Large Mobile and Small Tablets (481px - 767px) */
+@media screen and (max-width: 850px) {
+  .theHarshTruth1 {
+    font-size: var(--font-size-6xl);
+    line-height: 1.4;
+    margin-bottom: 20px;
+    padding: 0 10px;
+  }
+  
+  .differenceList {
+    width: 100%;
+    padding: 0 15px;
+  }
+  
+  .difference1 {
+    padding: 20px 15px;
+    margin-bottom: 20px;
+  }
+  
+  .onlineVideoPlatforms,
+  .selfPacedOnlineCourses,
+  .bootcamps {
+    font-size: var(--font-size-base);
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  
+  .aBlackHoleContainer,
+  .only8OfContainer,
+  .theyreTooFastContainer {
+    font-size: var(--font-size-xs);
+    line-height: 1.5;
+  }
+  
+  .endlessVideosNoStructure,
+  .only8OfStudentsFinishThe,
+  .theyreTooFastTooRushed {
+    padding-left: 12px;
+  }
+  
+  .theHarshTruth {
+    width: 100%;
+    gap: 25px;
+    padding: 15px 10px;
+    box-sizing: border-box;
+  }
+  
+  .youreLeftPiecingTogetherA {
+    margin-bottom: 8px;
+  }
+}
+
+/* Mobile Phones (320px - 480px) */
+@media screen and (max-width: 480px) {
+  .theHarshTruth1 {
+    font-size: var(--font-size-3xl);
+    line-height: 1.3;
+    margin-bottom: 15px;
+    height: auto;
+  }
+  
+  .differenceList {
+    width: 100%;
+    padding: 0 10px;
+  }
+  
+  .difference1 {
+    padding: 15px 10px;
+    margin-bottom: 15px;
+    min-height: auto;
+  }
+  
+  .onlineVideoPlatforms,
+  .selfPacedOnlineCourses,
+  .bootcamps {
+    font-size: var(--font-size-sm);
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+  
+  .aBlackHoleContainer,
+  .only8OfContainer,
+  .theyreTooFastContainer {
+    font-size: var(--font-size-xs);
+    line-height: 1.4;
+  }
+  
+  .aBlackHole {
+    font-size: var(--font-size-xs);
+    line-height: 1.4;
+  }
+  
+  .endlessVideosNoStructure,
+  .only8OfStudentsFinishThe,
+  .theyreTooFastTooRushed {
+    padding-left: 10px;
+    line-height: 1.3;
+  }
+  
+  .youreLeftPiecingTogetherA {
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  
+  .theHarshTruth1 {
+    width: 100%;
+    gap: 15px;
+    padding: 10px 5px;
+    background: linear-gradient(
+      120deg,
+      #caa97d 0%,
+      #caa97d 45%,
+      #fff8e1 50%,
+      #caa97d 55%,
+      #caa97d 100%
+    );
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: metallicShine 5s linear infinite;
+  }
+
+  @keyframes metallicShine {
+    0% {
+      background-position: 150% center;
+    }
+    100% {
+      background-position: -150% center;
+    }
+  }
+  /* Reduce spacing within list items */
+  li {
+    margin-bottom: 6px;
+  }
+  
+  ul {
+    margin-top: 6px;
+  }
+}
+
+/* Extra Small Mobile Phones (< 320px) */
+@media screen and (max-width: 320px) {
+  .theHarshTruth1 {
+    font-size: var(--font-size-2xl);
+    line-height: 1.2;
+  }
+  
+  .onlineVideoPlatforms,
+  .selfPacedOnlineCourses,
+  .bootcamps {
+    font-size: var(--font-size-xs);
+    line-height: 1.3;
+  }
+  
+  .aBlackHoleContainer,
+  .only8OfContainer,
+  .theyreTooFastContainer {
+    font-size: 10px;
+    line-height: 1.3;
+  }
+  
+  .difference1 {
+    padding: 10px 8px;
+  }
+}

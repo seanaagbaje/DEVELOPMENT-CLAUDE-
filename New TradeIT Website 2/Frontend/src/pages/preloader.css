@@ -1,0 +1,265 @@
+/* Preloader Styles */
+:root {
+  --color-primary: #585def;
+  --color-secondary: #7374a6;
+  --color-gray-600: #1f1f29;
+}
+
+html, body {
+  background-color: var(--color-gray-600);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Updated Preloader */
+.preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: transparent; /* Make sure it's transparent */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  pointer-events: none; /* Allow clicking through */
+}
+
+/* Sliding Door Animation Styles */
+.sliding-door-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.door-panel {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background-color: #000000;
+  transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10001;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.door-left {
+  left: 0;
+}
+
+.door-right {
+  right: 0;
+}
+
+.door-panel.opening.door-left {
+  transform: translateX(-100%);
+}
+
+.door-panel.opening.door-right {
+  transform: translateX(100%);
+}
+
+/* Door Handles */
+.door-handle {
+  width: 8px;
+  height: 80px;
+  background: linear-gradient(
+    180deg,
+    #CAA97D 0%,
+    #E8C547 25%,
+    #FFD700 50%,
+    #E8C547 75%,
+    #CAA97D 100%
+  );
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  box-shadow: 
+    0 0 10px rgba(202, 169, 125, 0.5),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+.door-handle::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(
+    45deg,
+    #CAA97D 0%,
+    #FFD700 50%,
+    #CAA97D 100%
+  );
+  border-radius: 50%;
+  transform: translateY(-50%);
+  box-shadow: 
+    0 0 8px rgba(202, 169, 125, 0.6),
+    inset 0 1px 2px rgba(255, 255, 255, 0.4);
+}
+
+.handle-left {
+  margin-left: 40px;
+}
+
+.handle-left::before {
+  right: -10px;
+}
+
+.handle-right {
+  margin-right: 40px;
+}
+
+.handle-right::before {
+  left: -10px;
+}
+
+.door-handle.visible {
+  opacity: 1;
+}
+
+/* Logo Flash */
+.logo-flash-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 150px;
+  height: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo-flash {
+  width: 120px;
+  height: auto;
+  animation: logoFlash 1.5s ease-out forwards;
+}
+
+@keyframes logoFlash {
+  0% { opacity: 0; transform: scale(0.8); }
+  25% { opacity: 1; transform: scale(1.05); }
+  40% { transform: scale(1); }
+  85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Root Reveal Fade-in */
+.root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-gray-600);
+  overflow: auto;
+  opacity: 0;
+  visibility: visible;
+  animation: revealContent 2s ease-in forwards;
+  animation-delay: 1.5s;
+  z-index: 0;
+}
+
+@keyframes revealContent {
+  to {
+    opacity: 1;
+  }
+}
+
+body {
+  background-color: var(--color-gray-600) !important;
+}
+
+#root {
+  background-color: var(--color-gray-600);
+}
+
+.intro-video {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 10000;
+}
+
+/* Mobile-specific video optimizations */
+@media screen and (max-width: 768px) {
+  .intro-video {
+    /* Ensure video fills mobile screen properly */
+    width: 100vw;
+    height: 100vh;
+    /* Additional mobile optimizations */
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+    /* Prevent zoom/pan on mobile */
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  
+  /* Hide any potential mobile browser UI */
+  .preloader {
+    /* Use the full available height including any browser chrome */
+    height: 100vh;
+    height: -webkit-fill-available;
+    /* Prevent scrolling */
+    overflow: hidden;
+    position: fixed;
+  }
+}
+
+/* Additional mobile browser support */
+@supports (-webkit-touch-callout: none) {
+  /* iOS Safari specific */
+  .preloader {
+    height: -webkit-fill-available;
+  }
+  
+  .intro-video {
+    /* Prevent iOS Safari from showing controls */
+    -webkit-media-controls: none;
+    -webkit-media-controls-panel: none;
+    -webkit-media-controls-play-button: none;
+    -webkit-media-controls-start-playback-button: none;
+  }
+}
+
+/* Force video to start immediately on page load */
+.intro-video[autoplay] {
+  /* Ensure autoplay attribute is respected */
+  -webkit-autoplay: true;
+}
+
+/* Hide any loading indicators that might interfere */
+.intro-video::-webkit-media-controls,
+.intro-video::-webkit-media-controls-enclosure,
+.intro-video::-webkit-media-controls-panel,
+.intro-video::-webkit-media-controls-play-button,
+.intro-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Android specific optimizations */
+@media screen and (max-width: 768px) and (orientation: portrait) {
+  .intro-video {
+    /* Ensure proper aspect ratio on mobile portrait */
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+@media screen and (max-width: 768px) and (orientation: landscape) {
+  .intro-video {
+    /* Ensure proper aspect ratio on mobile landscape */
+    object-fit: cover;
+    object-position: center;
+  }
+}

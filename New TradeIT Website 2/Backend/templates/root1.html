@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="initial-scale=1, width=device-width" />
+  <title>TradeIT Custom Trading Plan</title>
+<style>
+@page {
+  size: 1280px 720px;
+  margin: 0;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: Helvetica, sans-serif;
+  background-color: #FFFFFF;
+  color: #000000;
+  line-height: 1.5;
+}
+
+.page {
+  width: 1280px;
+  height: 720px;
+  box-sizing: border-box;
+  position: relative;
+  background-color: #FFFFFF;
+  padding: 40px 60px;
+  overflow: hidden;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.background-watermark {
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 500px;
+  height: 500px;
+  opacity: 0.15;
+}
+
+.logo {
+  width: 80px;
+  margin-bottom: 10px;
+  margin-top: 10px;
+  z-index: 2;
+}
+
+.welcome-text {
+  color: #695C4F;
+  font-size: 36px;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin-top: 50px;
+  margin-bottom: 0;
+}
+
+.tradeit-text {
+  color: #D0B086;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin-top: 0;
+}
+
+.name-box {
+  background-color: #D0B086;
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 0 15px 0 0;
+  margin-top: 15px;
+  margin-bottom: 25px;
+  max-width: 200px;
+}
+
+.name-text {
+  margin: 0;
+  color: #0B0B0B;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.intro-text {
+  font-size: 15px;
+  margin-top: 30px;
+  color: #000000;
+  max-width: 600px;
+   font-weight: 700;
+}
+
+.toc-title {
+  color: #695C4F;
+  font-size: 32px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  margin-bottom: 5px;
+}
+
+.toc-highlight {
+  color: #D0B086;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.toc-container {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+  width: 100%;
+}
+
+.toc-column {
+  width: 48%;
+}
+
+.toc-list {
+  list-style-type: disc;
+  padding-left: 20px;
+  color: #000000;
+}
+
+.toc-item {
+      margin-bottom: 12px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+.section-header {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.section-title {
+  color: #98896e;
+  font-size: 40px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  font-weight: 300;
+}
+
+.section-subtitle {
+  color: #5c5242;
+  font-size: 60px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-top: 0;
+}
+
+.profile-card-container {
+  width: auto;
+  border-radius: 10px;
+  background-color: #FFFFFF;
+  border: 1px solid transparent;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 5px;
+  margin: 5px auto;
+}
+
+.profile-card {
+  width: 180px;
+  height: 280px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  position: relative;
+  background-color: #FFF2E4;
+  margin-left: 6px;
+}
+
+.profile-card:first-child {
+  margin-left: 0;
+}
+
+.profile-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("tradeit-exclusive-society-white-1@2x.png");
+  background-size: 80px 80px;
+  background-repeat: no-repeat;
+  background-position: center 100px;
+  opacity: 0.08;
+  border-radius: 8px;
+}
+
+.profile-card-title {
+  color: #221F1C;
+  font-size: 14px;
+  font-weight: 600; /* Semi-bold weight */
+  margin: 0;
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+  letter-spacing: 0.5px; 
+  
+  border-left: 3px solid #221F1C;
+  padding-left: 8px;/* Slightly increased spacing */
+  
+}
+
+.profile-card-value {
+  color: #221F1C;
+  font-size: 16px;
+  font-weight: bold;
+  position: relative;
+  z-index: 1;
+  margin-bottom: auto;
+  margin-top: 0;
+  overflow-wrap: break-word;
+  width: 100%;
+  text-align: left;
+}
+
+.profile-card-subvalue {
+  color: #cbb995;
+  font-size: 12px;
+  position: relative;
+  z-index: 1;
+  margin-top: -18px;
+  margin-bottom: 20px;
+}
+
+    .qa-content-box {
+      margin: 20px auto;
+      padding: 25px;
+      background-color: #FFF2E4;
+      border-radius: 10px;
+      width: 80%;
+      /* min-height removed so the box height matches its content exactly */
+      /* If you still want a gentle floor, uncomment the next line and adjust */
+      /* min-height: 80px; */
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Optional: adds subtle shadow */
+    }
+.qa-content {
+      font-size: 19px;
+      color: #000000;
+      line-height: 1.7;
+      font-weight: 400;
+    }
+.qa-content strong {
+  font-weight: 700;
+  color: #000000;
+}
+.instrument-container {
+  width: 90%;
+  max-width: 1000px;
+  border-radius: 10px;
+  background-color: #FFFFFF;
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  padding: 15px;
+  margin: 20px auto;
+}
+
+.instrument-box {
+  width: 40%;
+  background-color: #FFF2E4;
+  border-radius: 8px;
+  padding: 20px;
+  position: relative;
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+}
+
+.instrument-box-title {
+  color: #2C2925;
+  font-size: 14px;
+  margin: 0 0 6px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.instrument-box-value {
+  color: #221F1C;
+  font-size: 18px;
+  font-weight: bold;
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  overflow-wrap: break-word;
+  width: 100%;
+}
+
+.page-title-banner {
+  text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.page-title {
+  color: #695C4F;
+  font-size: 64px;
+  text-transform: uppercase;
+  font-weight: 900;
+  margin: 0;
+  padding: 0;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  width: 100%;
+  overflow: visible;
+}
+
+.page-subtitle {
+  color: #f0d9b5;
+  font-size: 86px;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin: 0;
+  padding: 0;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  width: 100%;
+  overflow: visible;
+}
+
+.footer {
+  position: absolute;
+  bottom: 15px;
+  left: 30px;
+  font-size: 10px;
+  color: #D0B086;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.disclaimer-text {
+  font-weight: 500;
+  color: #000000;
+}
+
+.logo-corner {
+  position: absolute;
+  top: 0px;
+  right: -100px;
+  width: 500px;
+  opacity: 0.7;
+}
+
+
+.profile-card-icon {
+  width: 90px;
+  height: 90px;
+  margin: 60px auto 20px auto;
+  opacity: 0.7;
+  position: relative;
+  z-index: 2;
+}
+
+@media print {
+  /* WeasyPrint honours this block when turning the HTML into PDF */
+  .profile-card {           /* drop flex and just stack  */
+    display:block;          /*   items normally          */
+  }
+
+  .profile-card-icon {
+    display:block;
+    margin:60px auto 10px auto;     /* keep the spacing */
+    max-height:90px;
+  }
+
+  .profile-card-title,
+  .profile-card-value {
+    text-align:center;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+        <!-- Cover Page -->
+       
+      <!-- Cover Page -->
+        <div class="page">
+          <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+          <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="Background" class="logo-corner">
+          
+          <div>
+            <h1 class="welcome-text">Welcome to</h1>
+            <h1 class="tradeit-text">TradeIT</h1>
+            
+            <div class="name-box">
+              <h3 class="name-text">{NAME}</h3>
+            </div>
+            
+            <p class="intro-text">
+              Introducing your brand new customized trading plan made just for you!
+            </p>
+          </div>
+        </div>
+          
+         
+       
+        <!-- Table of Contents Page -->
+        <div class="page">
+          <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+          <img src="./public/tradeit-exclusive-society-white-1-15@2x.png" alt="Background" class="logo-corner">
+          
+          <div>
+            <h2 class="toc-title">Table of <span class="toc-highlight">Contents</span></h2>
+            
+            <div class="toc-container">
+              <div class="toc-column">
+                <ul class="toc-list">
+                  <li class="toc-item">Your Trading Profile</li>
+                  <li class="toc-item">Instrument Recommendation</li>
+                  <li class="toc-item">Your Trading Experience</li>
+                  <li class="toc-item">Real Vs Demo Trading</li>
+                  <li class="toc-item">Trader Identity</li>
+                  <li class="toc-item">Your Trading Goal</li>
+                  <li class="toc-item">Best Time to Trade</li>
+                  <li class="toc-item">Daily Commitment</li>
+                  <li class="toc-item">Preferred Market Session</li>
+                  <li class="toc-item">Instrument Focus</li>
+                  <li class="toc-item">Trading Method</li>
+                  <li class="toc-item">Emotional Response</li>
+                </ul>
+              </div>
+              <div class="toc-column">
+                <ul class="toc-list">
+                  <li class="toc-item">Risk Appetite</li>
+                  <li class="toc-item">Platform Comfort</li>
+                  <li class="toc-item">Indicator Usage</li>
+                  <li class="toc-item">Journaling Habit</li>
+                  <li class="toc-item">Trading Frustration</li>
+                  <li class="toc-item">News & Social Media Influence</li>
+                  <li class="toc-item">Trading Fears</li>
+                  <li class="toc-item">Planning Preference</li>
+                  <li class="toc-item">Accountability</li>
+                  <li class="toc-item">Deeper Motivation</li>
+                  <li class="toc-item">Risk Management</li>
+                  <li class="toc-item">Call to Action</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          
+         
+        </div>
+      
+  <!-- Introduction Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+      <h2 style="color: #695C4F; font-size: 36px; letter-spacing: -0.02em; line-height: 1.4; margin-bottom: 5px;font-weight: 50px;">
+        We are the key to your <span style="color: #D0B086; font-weight: 200px;">Trading Success</span>
+      </h2>
+      
+      <div style="margin-top: 40px;">
+         <p style="
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 700px;
+  margin: 0;
+  text-align: left;
+">
+  We are a dedicated team of specialists with a goal to provide guidance to traders to help them succeed 
+  within the financial markets. With years of experience, we understand the challenges traders face and 
+  the importance of a solid trading plan.
+</p>
+
+        
+ <div style="
+  background-color: #FFF2E4;
+  padding: 30px 35px;
+  border-radius: 12px;
+  margin-top: 40px;
+  max-width: 720px;
+  color: #2C2925;
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: normal;
+  border: 1px solid #302c28;
+">
+  We develop personalized trading plans for all levels of traders. We believe in transparency, 
+  integrity, and delivering high-quality support.
+</div>
+
+        </div>
+      </div>
+    </div>
+    
+   
+
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="page-title-banner">
+      <h2 class="page-title">YOUR</h2>
+      <h2 class="page-subtitle">TRADING PROFILE</h2>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+  
+  <!-- Trading Profile Details Page - Modified to include icons -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; flex: 1;">
+      <div class="profile-card-container" style="height: 340px; width: auto; margin: 0 auto;">
+        
+        <!-- Level Card -->
+        <div class="profile-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <img src="./public/Levels.png" alt="Level Icon" class="profile-card-icon">
+          <div style="margin-top: auto;">
+            <h4 class="profile-card-title" style="margin-bottom: 5px;">Level</h4>
+            <div class="profile-card-value" style="margin-top: 0;">{TRADING_LEVEL}</div>
+          </div>
+        </div>
+        
+        <!-- Trading Style Card -->
+        <div class="profile-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <img src="./public/Trading Style.png" alt="Trading Style Icon" class="profile-card-icon">
+          <div style="margin-top: auto;">
+            <h4 class="profile-card-title" style="margin-bottom: 5px;">Trading Style</h4>
+            <div class="profile-card-value" style="margin-top: 0;">{TRADING_STYLE}</div>
+          </div>
+        </div>
+        
+        <!-- Trading Goals Card -->
+        <div class="profile-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <img src="./public/Trading Goals.png" alt="Trading Goals Icon" class="profile-card-icon">
+          <div style="margin-top: auto;">
+            <h4 class="profile-card-title" style="margin-bottom: 5px;">Trading Goals</h4>
+            <div class="profile-card-value" style="margin-top: 0;">{TRADING_GOALS}</div>
+          </div>
+        </div>
+        
+        <!-- Availability Card -->
+        <div class="profile-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <img src="./public/Availability.png" alt="Availability Icon" class="profile-card-icon">
+          <div style="margin-top: auto;">
+            <h4 class="profile-card-title" style="margin-bottom: 5px;">Availability</h4>
+            <div class="profile-card-value" style="margin-top: 0;">{AVAILABILITY}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+
+<div class="page">
+  <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+  <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+
+  <div class="instrument-container" style="padding-top: 40px; padding-bottom: 40px; display: flex; flex-direction: row; justify-content: center; align-items: stretch; gap: 60px;">
+    
+    <!-- Preferred Instrument Box -->
+    <div class="instrument-box" style="width: 320px; background-color: #f5f5f5; border-radius: 12px; padding: 40px 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+      <h4 class="instrument-box-title" style="font-size: 22px; font-weight: 800; color: #695C4F; margin-bottom: 12px;">
+        Preferred Instrument
+      </h4>
+      <div class="instrument-box-value" style="font-size: 20px; font-weight: 700; color: #333333;">
+        {PREFERRED_INSTRUMENT}
+      </div>
+    </div>
+
+    <!-- Broker Button Box -->
+    <div class="instrument-box" style="width: 320px; background-color: #f5f5f5; border-radius: 12px; padding: 40px 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+      <p style="color: #695C4F; font-size: 18px; font-weight: 700; margin-bottom: 20px; line-height: 1.5;">
+        Click here to sign up for an account with our recommended broker:
+      </p>
+      <div style="font-size: 16px; font-weight: 600;">
+        {BROKER_BUTTON}
+      </div>
+    </div>
+
+  </div>
+</div>
+
+    <div class="footer">
+      <b>Disclosure:</b> <span class="disclaimer-text">TradeIT Solutions maintains an affiliate relationship with the brokers we recommend. If you choose to sign up through our links, we may receive a commission. These commissions help us continue to fund and provide free resources like this plan.
+<br>
+      <b>Note:</b> <span class="disclaimer-text"> This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+
+
+  <!-- Trading Experience Title Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    <div class="page-title-banner">
+      <h2 class="page-title">YOUR TRADING</h2>
+      <h2 class="page-subtitle">EXPERIENCE</h2>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Trading Experience Details Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="qa-content-box">
+      <div class="qa-content">
+        {Q1_RESPONSE}
+      </div>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+ 
+
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="page-title-banner">
+      <h2 class="page-title">REAL VS DEMO</h2>
+      <h2 class="page-subtitle"> TRADING</h2>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Real vs Demo Trading Details Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="qa-content-box">
+      <div class="qa-content">
+        {Q2_RESPONSE}
+      </div>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Trader Identity Title Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="page-title-banner">
+      <h2 class="page-title">TRADER</h2>
+      <h2 class="page-subtitle">IDENTITY</h2>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Trader Identity Details Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="qa-content-box">
+      <div class="qa-content">
+        {Q3_RESPONSE}
+      </div>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Trading Goal Title Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="page-title-banner">
+      <h2 class="page-title">YOUR TRADING</h2>
+      <h2 class="page-subtitle">GOAL</h2>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Trading Goal Details Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="qa-content-box">
+      <div class="qa-content">
+        {Q4_RESPONSE}
+      </div>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Best Time to Trade Title Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="page-title-banner">
+      <h2 class="page-title">BEST TIME</h2>
+      <h2 class="page-subtitle">TO TRADE</h2>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Best Time to Trade Details Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    <div class="qa-content-box">
+      <div class="qa-content">
+        {Q5_RESPONSE}
+      </div>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Daily Commitment Title Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="page-title-banner">
+      <h2 class="page-title">DAILY</h2>
+      <h2 class="page-subtitle">COMMITMENT</h2>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Daily Commitment Details Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="qa-content-box">
+      <div class="qa-content">
+        {Q6_RESPONSE}
+      </div>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Preferred Market Session Title Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="page-title-banner">
+      <h2 class="page-title">PREFERRED</h2>
+      <h2 class="page-subtitle">MARKET SESSION</h2>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Preferred Market Session Details Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="qa-content-box">
+      <div class="qa-content">
+        {Q7_RESPONSE}
+      </div>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Instrument Focus Title Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="page-title-banner">
+      <h2 class="page-title">INSTRUMENT</h2>
+      <h2 class="page-subtitle">FOCUS</h2>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Instrument Focus Details Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="qa-content-box">
+      <div class="qa-content">
+        {Q8_RESPONSE}
+      </div>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Trading Method Title Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    <div class="page-title-banner">
+      <h2 class="page-title">TRADING</h2>
+      <h2 class="page-subtitle">METHOD</h2>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Trading Method Details Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="qa-content-box">
+      <div class="qa-content">
+        {Q9_RESPONSE}
+      </div>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Emotional Response Title Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="page-title-banner">
+      <h2 class="page-title">EMOTIONAL</h2>
+      <h2 class="page-subtitle">RESPONSE</h2>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Emotional Response Details Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="qa-content-box">
+      <div class="qa-content">
+        {Q10_RESPONSE}
+      </div>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Risk Appetite Title Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="page-title-banner">
+      <h2 class="page-title">RISK</h2>
+      <h2 class="page-subtitle">APPETITE</h2>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Risk Appetite Details Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="qa-content-box">
+      <div class="qa-content">
+        {Q11_RESPONSE}
+      </div>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Platform Comfort Title Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="page-title-banner">
+      <h2 class="page-title">PLATFORM</h2>
+      <h2 class="page-subtitle">COMFORT</h2>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Platform Comfort Details Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="qa-content-box">
+      <div class="qa-content">
+        {Q12_RESPONSE}
+      </div>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Indicator Usage Title Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="page-title-banner">
+      <h2 class="page-title">INDICATOR</h2>
+      <h2 class="page-subtitle">USAGE</h2>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Indicator Usage Details Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="qa-content-box">
+      <div class="qa-content">
+        {Q13_RESPONSE}
+      </div>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Journaling Habit Title Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="page-title-banner">
+      <h2 class="page-title">JOURNALING</h2>
+      <h2 class="page-subtitle">HABIT</h2>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Journaling Habit Details Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="qa-content-box">
+      <div class="qa-content">
+        {Q14_RESPONSE}
+      </div>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Trading Frustration Title Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="page-title-banner">
+      <h2 class="page-title">TRADING</h2>
+      <h2 class="page-subtitle">FRUSTRATION</h2>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Trading Frustration Details Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="qa-content-box">
+      <div class="qa-content">
+        {Q15_RESPONSE}
+      </div>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- News & Social Media Influence Title Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="page-title-banner">
+      <h2 class="page-title">NEWS & SOCIAL</h2>
+      <h2 class="page-subtitle">MEDIA INFLUENCE</h2>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- News & Social Media Influence Details Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="qa-content-box">
+      <div class="qa-content">
+        {Q16_RESPONSE}
+      </div>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Trading Fears Title Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="page-title-banner">
+      <h2 class="page-title">TRADING</h2>
+      <h2 class="page-subtitle">FEARS</h2>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Trading Fears Details Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="qa-content-box">
+      <div class="qa-content">
+        {Q17_RESPONSE}
+      </div>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Planning Preference Title Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="page-title-banner">
+      <h2 class="page-title">PLANNING</h2>
+      <h2 class="page-subtitle">PREFERENCE</h2>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Planning Preference Details Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="qa-content-box">
+      <div class="qa-content">
+        {Q18_RESPONSE}
+      </div>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Accountability Title Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="page-title-banner">
+      <h2 class="page-title"></h2>
+      <h2 class="page-subtitle">ACCOUNTABILITY</h2>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Accountability Details Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="qa-content-box">
+      <div class="qa-content">
+        {Q19_RESPONSE}
+      </div>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Deeper Motivation Title Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="page-title-banner">
+      <h2 class="page-title">DEEPER</h2>
+      <h2 class="page-subtitle">MOTIVATION</h2>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Deeper Motivation Details Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="qa-content-box">
+      <div class="qa-content">
+        {Q20_RESPONSE}
+      </div>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- Call to Action Title Page -->
+  <div class="page">
+    <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+    <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+    
+    <div class="page-title-banner">
+      <h2 class="page-title">WHY</h2>
+      <h2 class="page-subtitle">TRADEIT?</h2>
+    </div>
+    
+    <div class="footer">
+      <b>Note:</b> <span class="disclaimer-text">This information is for educational purposes only and not financial advice.<br>
+    © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved. Unauthorized reproduction or distribution of this material is strictly prohibited.</span>
+    </div>
+  </div>
+
+  <!-- WHITE TEMPLATE - Call to Action Details Page 1 -->
+<div class="page">
+  <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+  <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+
+  <div class="qa-content-box" style="padding-top: 20px;"> <!-- Less top padding -->
+    <div class="qa-content" style="text-align: left; margin-top: 10px;">
+      <h2 style="color: #695C4F; font-size: 18px; font-weight: bold; margin-bottom: 12px; text-align: center;">
+        Your Personalized Trading Plan Is Just the Beginning
+      </h2>
+
+      <p style="margin-bottom: 12px; font-size: 13px; line-height: 1.4;">
+        You now have a roadmap built to help you think more strategically about trading. It's designed to clarify your goals,
+        shape your approach, and focus your learning on what matters most.
+      </p>
+
+      <p style="margin-bottom: 12px; font-size: 13px; line-height: 1.4;">
+        <strong>But let's be honest: plans alone don't transform traders. Execution does.</strong>
+      </p>
+
+      <p style="margin-bottom: 12px; font-size: 13px; line-height: 1.4;">
+        Most traders fail not because they don't have a plan, but because they don't have the structure, discipline,
+        or feedback systems to stick to it when the market tests them.
+      </p>
+
+      <p style="margin-bottom: 12px; font-size: 13px; line-height: 1.4;">
+        <strong>That's why we created the TradeIT Residency.</strong>
+      </p>
+
+      <p style="margin-bottom: 0; font-size: 13px; line-height: 1.4;">
+        It's a live, cohort-based program built for traders who want to go beyond free resources and self-paced guessing.
+        Inside, you'll find structured lessons, live interactive classes, practical assignments, and mentorship that helps
+        you take your plan from theory to execution.
+      </p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <b>Note:</b>
+    <span class="disclaimer-text">
+      This information is for educational purposes only and not financial advice.<br>
+      © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved.
+      Unauthorized reproduction or distribution of this material is strictly prohibited.
+    </span>
+  </div>
+</div>
+
+
+<!-- WHITE TEMPLATE - Call to Action Details Page 2 -->
+<div class="page">
+  <img src="./public/screenshot-20250418-185635-12@2x.png" alt="TradeIT Logo" class="logo">
+  <img src="./public/tradeit-exclusive-society-white-1@2x.png" alt="TradeIT Corner Logo" class="logo-corner">
+
+  <div class="qa-content-box" style="padding-top: 20px;"> <!-- Reduced top spacing -->
+    <div class="qa-content" style="text-align: left; margin-top: 10px;">
+      <p style="margin-bottom: 6px; font-weight: bold; font-size: 14px;">You'll get the chance to:</p>
+
+      <ul style="margin-left: 18px; margin-bottom: 8px; line-height: 1.4; font-size: 13px;">
+        <li style="margin-bottom: 4px;">Build consistent trading routines with real accountability</li>
+        <li style="margin-bottom: 4px;">Test your setups in live market conditions with guidance</li>
+        <li style="margin-bottom: 4px;">Learn to manage risk like a professional</li>
+        <li style="margin-bottom: 4px;">Get your questions answered in real time</li>
+        <li style="margin-bottom: 4px;">Connect with other serious traders who want more than social media hype</li>
+      </ul>
+
+      <p style="margin-bottom: 6px; font-size: 13px; line-height: 1.4;">
+        The Residency isn't for everyone. It's for traders who are tired of dabbling, ready to treat this like a discipline, and willing to do the work it takes to see lasting results.
+      </p>
+
+      <p style="margin-bottom: 6px; font-size: 13px; line-height: 1.4;">
+        If you're one of them, your plan is ready to evolve.
+      </p>
+
+      <div style="text-align: center; margin-top: 12px;">
+        <a href="https://tradeitsolutions.com" style="background-color: #695C4F; color: #ffffff; padding: 8px 16px; border-radius: 5px; text-decoration: none; font-weight: bold; font-size: 13px; display: inline-block; border: 2px solid #695C4F;">
+          Access the TradeIT Residency Now
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <b>Note:</b>
+    <span class="disclaimer-text">
+      This information is for educational purposes only and not financial advice.<br>
+      © 2025 TradeIT Solutions, a series of Cash Capital Investment Group, LLC. All rights reserved.
+      Unauthorized reproduction or distribution of this material is strictly prohibited.
+    </span>
+  </div>
+</div>
+
+
+</body>
+</html>
+

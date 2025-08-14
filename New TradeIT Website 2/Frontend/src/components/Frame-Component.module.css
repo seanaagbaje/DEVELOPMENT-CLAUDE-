@@ -1,0 +1,161 @@
+.tradeItIlogo1 {
+  height: 91px;
+  width: 241px;
+  position: relative;
+  object-fit: cover;
+}
+.home,
+.plan {
+  margin: 0;
+  position: relative;
+  font-size: inherit;
+  letter-spacing: 0.02em;
+  font-family: inherit;
+}
+.home {
+  font-weight: 700;
+  color: var(--color-mediumslateblue-100);
+}
+.plan {
+  font-weight: 400;
+}
+.acceleratedWrapper,
+.planWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 0 var(--padding-11) 0 0;
+}
+.acceleratedWrapper {
+  padding: 0 var(--padding-10) 0 0;
+}
+.applications {
+  margin: 0;
+  position: relative;
+  font-size: inherit;
+  letter-spacing: 0.02em;
+  font-weight: 400;
+  font-family: inherit;
+  z-index: 1;
+}
+.applicationsWrapper {
+  width: 135px;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 0 var(--padding-8) 0 0;
+  box-sizing: border-box;
+}
+.applicationsWrapper,
+.frameContainer,
+.homeParent {
+  display: flex;
+  align-items: flex-start;
+}
+.homeParent {
+  margin: 0;
+  align-self: stretch;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: var(--gap-20);
+  text-align: left;
+  font-size: var(--font-size-20);
+  color: var(--color-darkslategray-100);
+  font-family: var(--font-plus-jakarta-sans);
+}
+.frameContainer {
+  width: 623px;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 0 var(--padding-8);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.studentLogin1 {
+  flex: 1;
+  position: relative;
+  line-height: 18px;
+  font-weight: 500;
+}
+.studentLogin {
+  height: 43px;
+  flex: 1;
+  border-radius: var(--br-24);
+  border: 1px solid var(--color-darkslategray-300);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: var(--padding-10) var(--padding-10) var(--padding-12)
+    var(--padding-12);
+  z-index: 1;
+}
+.applyNow {
+  position: relative;
+  line-height: 12px;
+  font-weight: 500;
+}
+.signUp,
+.studentLoginParent {
+  display: flex;
+  flex-direction: row;
+}
+.signUp {
+  border-radius: var(--br-30);
+  background-color: var(--color-mediumslateblue-100);
+  align-items: center;
+  justify-content: center;
+  padding: var(--padding-15) 33px;
+}
+.studentLoginParent {
+  width: 278px;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--gap-24);
+}
+.frameParent {
+  align-self: stretch;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--gap-20);
+  max-width: 100%;
+}
+.frameWrapper,
+.tradeItIlogo1Parent {
+  display: flex;
+  align-items: flex-start;
+  max-width: 100%;
+}
+.frameWrapper {
+  width: 997px;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: var(--padding-24) 0 0;
+  box-sizing: border-box;
+}
+.tradeItIlogo1Parent {
+  flex: 1;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: var(--gap-20);
+  text-align: center;
+  font-size: var(--font-size-12);
+  color: var(--color-white);
+  font-family: var(--font-plus-jakarta-sans);
+}
+@media screen and (max-width: 1225px) {
+  .homeParent {
+    display: none;
+  }
+  .frameContainer {
+    width: 0;
+  }
+}
+@media screen and (max-width: 850px) {
+  .studentLoginParent {
+    display: none;
+  }
+}

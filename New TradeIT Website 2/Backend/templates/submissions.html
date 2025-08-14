@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Form Submissions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root{
+      --bg: #f7f7fb;
+      --card: rgba(255,255,255,0.7);
+      --border: rgba(255,255,255,0.4);
+      --text: #1a1333;
+      --muted: #6e6b80;
+      --primary: #7c3aed; /* purple-600 */
+      --primary-700: #6d28d9;
+      --primary-200: #ddd6fe;
+      --accent: #a78bfa; /* purple-300 */
+      --success: #16a34a;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --glass-blur: 10px;
+      --shadow: 0 10px 30px rgba(124, 58, 237, 0.12);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at -10% -10%, #ede9fe 0%, transparent 50%),
+        radial-gradient(1000px 500px at 110% 0%, #e9d5ff 0%, transparent 55%),
+        linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+      background-attachment: fixed;
+      padding: 24px;
+    }
+
+    /* Page layout */
+    .container{
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-rows: auto auto auto 1fr auto;
+      gap: 18px;
+    }
+
+    /* Header */
+    .header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      background: var(--card);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      box-shadow: var(--shadow);
+      border:1px solid var(--border);
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+    }
+    .title{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo{
+      width:40px; height:40px; border-radius:12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.25);
+      position:relative;
+    }
+    .logo::after{
+      content:"";
+      position:absolute; inset:6px;
+      border-radius:10px;
+      background: rgba(255,255,255,0.3);
+      filter: blur(2px);
+    }
+    .title h1{
+      margin:0; font-size:22px; letter-spacing:0.2px;
+    }
+    .actions{
+      display:flex; gap:10px; flex-wrap: wrap;
+    }
+    .btn{
+      appearance:none; border:none; cursor:pointer;
+      padding:10px 14px; border-radius:12px;
+      background: linear-gradient(180deg, var(--primary), var(--primary-700));
+      color:#fff; font-weight:600; font-size:14px;
+      box-shadow: 0 8px 20px rgba(124,58,237,0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    }
+    .btn:hover{ transform: translateY(-1px); box-shadow: 0 12px 24px rgba(124,58,237,0.28); filter: brightness(1.03); }
+    .btn:active{ transform: translateY(0); }
+    .btn.secondary{
+      background:rgba(124,58,237,0.1); color:var(--primary);
+      border:1px solid var(--primary-200); box-shadow:none; font-weight:600;
+    }
+    .btn.ghost{ background:transparent; color:var(--primary); border:1px dashed var(--primary-200); box-shadow:none; }
+
+    /* Controls bar */
+    .controls{
+      display:grid;
+      grid-template-columns: 1.2fr repeat(3, 1fr) 0.8fr 0.8fr;
+      gap:10px;
+      padding: 14px;
+      border-radius: var(--radius);
+      background: var(--card);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border:1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .input, .select{
+      width:100%;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,0.6);
+      padding:10px 12px;
+      border-radius: 12px;
+      outline:none;
+      transition:border 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      font-size:14px;
+    }
+    .input:focus, .select:focus{
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(167,139,250,0.2);
+      background:#fff;
+    }
+    .label{
+      font-size:12px; color:var(--muted); margin-bottom:6px; display:block;
+    }
+    .field{ display:flex; flex-direction:column; }
+
+    /* Stats */
+    .stats{
+      display:grid;
+      grid-template-columns: repeat(4,1fr);
+      gap:12px;
+    }
+    .card{
+      border-radius: var(--radius);
+      background: var(--card);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border:1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card .kpi{ font-size:22px; font-weight:800; letter-spacing:0.2px; }
+    .card .sub{ font-size:12px; color:var(--muted); }
+    .sparkle{
+      position:absolute; right:-30px; top:-30px;
+      width:100px; height:100px; border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, rgba(124,58,237,0.25), transparent 60%);
+      filter: blur(6px);
+      animation: float 6s ease-in-out infinite;
+      pointer-events:none;
+    }
+    @keyframes float{
+      0%{ transform: translateY(0) }
+      50%{ transform: translateY(6px) }
+      100%{ transform: translateY(0) }
+    }
+
+    /* Table wrapper */
+    .table-wrap{
+      border-radius: var(--radius);
+      background: var(--card);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border:1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: auto;
+      position: relative;
+    }
+    table{
+      width:100%;
+      border-collapse: separate;
+      border-spacing:0;
+      font-size:13px;
+      min-width:1100px;
+    }
+    thead th{
+      position: sticky; top:0; z-index:10;
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.6));
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-bottom:1px solid var(--primary-200);
+    }
+    th, td{
+      padding: 10px 10px;
+      text-align:left; vertical-align: top;
+      border-bottom:1px solid rgba(0,0,0,0.04);
+    }
+    tbody tr{
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+    tbody tr:hover{
+      background: rgba(124,58,237,0.06);
+    }
+    .tag{
+      display:inline-flex; align-items:center; gap:6px;
+      padding:4px 8px; font-size:12px; border-radius:999px;
+      background: rgba(124,58,237,0.1); color: var(--primary);
+      border:1px solid var(--primary-200);
+    }
+    .pill{
+      display:inline-block; padding:3px 8px; border-radius:999px; font-size:12px; background:#f3f4f6; color:#111827;
+    }
+    .nowrap{ white-space: nowrap; }
+
+    /* Column visibility panel */
+    .col-toggle{
+      display:flex; gap:10px; flex-wrap:wrap;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border:1px dashed var(--border);
+    }
+    .col-toggle label{
+      display:inline-flex; align-items:center; gap:6px;
+      font-size:12px; padding:6px 10px;
+      border-radius:999px; background:#fff; border:1px solid var(--border);
+      cursor:pointer;
+    }
+
+    /* Pagination */
+    .pagination{
+      display:flex; align-items:center; justify-content:center; gap:10px;
+      padding: 14px 0 6px;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .pagination a{
+      color: var(--primary); text-decoration:none; padding:8px 10px; border-radius:10px;
+      background: rgba(124,58,237,0.08); border:1px solid var(--primary-200);
+      transition: background 0.15s ease;
+    }
+    .pagination a:hover{ background: rgba(124,58,237,0.14); }
+
+    /* Modal */
+    .modal{
+      position:fixed; inset:0; display:none; align-items:center; justify-content:center;
+      background: rgba(19, 11, 38, 0.35);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      z-index: 50;
+      padding:20px;
+    }
+    .modal.open{ display:flex; }
+    .modal-card{
+      width:min(900px, 95vw);
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+      max-height: 85vh; overflow:auto;
+    }
+    .modal-head{
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+      margin-bottom:10px;
+    }
+    .modal-close{
+      border:none; background:transparent; font-size:20px; cursor:pointer; color:var(--muted);
+    }
+
+    /* Utility */
+    .flex{ display:flex; }
+    .gap-8{ gap:8px }
+    .gap-10{ gap:10px }
+    .hidden{ display:none }
+    .right{ text-align:right }
+    .mt-6{ margin-top:6px }
+    .mt-10{ margin-top:10px }
+    .mt-12{ margin-top:12px }
+    .mt-16{ margin-top:16px }
+    .mb-12{ margin-bottom:12px }
+    .w-100{ width:100% }
+    .smaller{ font-size:12px; color:var(--muted) }
+
+    /* Shimmer while charts compute */
+    .shimmer{
+      position:relative; overflow:hidden; background: #f1f5f9; min-height:48px; border-radius:12px;
+    }
+    .shimmer::after{
+      content:""; position:absolute; inset:0;
+      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.8), rgba(255,255,255,0));
+      transform: translateX(-100%);
+      animation: shimmer 1.2s infinite;
+    }
+    @keyframes shimmer {
+      100% { transform: translateX(100%); }
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px){
+      .controls{ grid-template-columns: 1fr 1fr 1fr; }
+      .stats{ grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 640px){
+      .controls{ grid-template-columns: 1fr; }
+      .header{ flex-direction:column; gap:10px; align-items:flex-start; }
+      table{ font-size:12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="title">
+        <div class="logo" aria-hidden="true"></div>
+        <h1>TradeIT Plan Submissions</h1>
+      </div>
+      <div class="actions">
+        <a href="/admin/export_csv" class="btn" title="Download all rows from the server">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download all CSV
+        </a>
+        <button id="downloadFilteredBtn" class="btn secondary" title="Download only what you see right now">
+          Download filtered CSV
+        </button>
+        <button id="copySelectedBtn" class="btn ghost" title="Copy selected rows to clipboard">
+          Copy selected
+        </button>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls" id="controls">
+      <div class="field">
+        <label class="label" for="search">Search text</label>
+        <input id="search" class="input" placeholder="Search name, email, phone, address, occupation, answers" />
+      </div>
+      <div class="field">
+        <label class="label" for="jobFilter">Job status</label>
+        <select id="jobFilter" class="select">
+          <option value="">All</option>
+          <!-- options populated by JS -->
+        </select>
+      </div>
+      <div class="field">
+        <label class="label" for="maritalFilter">Marital status</label>
+        <select id="maritalFilter" class="select">
+          <option value="">All</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="label" for="dateFrom">From date</label>
+        <input id="dateFrom" type="date" class="input" />
+      </div>
+      <div class="field">
+        <label class="label" for="dateTo">To date</label>
+        <input id="dateTo" type="date" class="input" />
+      </div>
+      <div class="field">
+        <label class="label" for="minIncome">Min income</label>
+        <input id="minIncome" class="input" placeholder="e.g. 50000" inputmode="numeric" />
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats" id="stats">
+      <div class="card">
+        <div class="sparkle"></div>
+        <div class="sub">Total submissions</div>
+        <div class="kpi" id="kpiTotal">—</div>
+      </div>
+      <div class="card">
+        <div class="sparkle"></div>
+        <div class="sub">Average age</div>
+        <div class="kpi" id="kpiAvgAge">—</div>
+      </div>
+      <div class="card">
+        <div class="sparkle"></div>
+        <div class="sub">Median income</div>
+        <div class="kpi" id="kpiMedianIncome">—</div>
+      </div>
+      <div class="card">
+      <div class="sparkle"></div>
+       <div class="sub">Children</div>
+       <div class="kpi"><span id="kpiChildrenYes">—</span>% have</div>
+       <div class="sub"><span id="kpiChildrenNo">—</span>% don’t</div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="stats">
+      <div class="card">
+        <div class="sub">Job status distribution</div>
+        <div class="mt-10 shimmer" id="chartJobsShimmer"></div>
+        <canvas id="chartJobs" class="mt-10 hidden" height="120" aria-label="Job status distribution"></canvas>
+      </div>
+      <div class="card">
+        <div class="sub">Income buckets</div>
+        <div class="mt-10 shimmer" id="chartIncomeShimmer"></div>
+        <canvas id="chartIncome" class="mt-10 hidden" height="120" aria-label="Income buckets"></canvas>
+      </div>
+      <div class="card">
+        <div class="sub">Submissions over time</div>
+        <div class="mt-10 shimmer" id="chartTimeShimmer"></div>
+        <canvas id="chartTime" class="mt-10 hidden" height="120" aria-label="Submissions over time"></canvas>
+      </div>
+      <div class="card">
+        <div class="sub">Marital status breakdown</div>
+        <div class="mt-10 shimmer" id="chartMaritalShimmer"></div>
+        <canvas id="chartMarital" class="mt-10 hidden" height="120" aria-label="Marital status breakdown"></canvas>
+      </div>
+    </div>
+
+    <!-- Column toggles -->
+    <div class="col-toggle" id="colToggles">
+      <!-- populated by JS -->
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrap">
+      <table id="submissionsTable">
+        <thead>
+          <tr>
+            <th class="nowrap"><input type="checkbox" id="selectAll" /></th>
+            <th data-col="id">ID</th>
+            <th data-col="timestamp">Timestamp</th>
+            <th data-col="name">Name</th>
+            <th data-col="email">Email</th>
+            <th data-col="phone">Phone</th>
+            <th data-col="age">Age</th>
+            <th data-col="address">Address</th>
+            <th data-col="social_media">Social Media</th>
+            <th data-col="job_status">Job Status</th>
+            <th data-col="occupation">Occupation</th>
+            <th data-col="annual_income">Annual Income</th>
+            <th data-col="marital_status">Marital Status</th>
+            <th data-col="children">Children</th>
+            <th data-col="risk_management">Risk Management</th>
+            {% for i in range(1, 21) %}
+              <th data-col="q{{ i }}">Q{{ i }}</th>
+            {% endfor %}
+            <th class="nowrap">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in submissions %}
+          <tr>
+            <td><input type="checkbox" class="rowSelect" /></td>
+            <td>{{ s.id }}</td>
+            <td>{{ s.timestamp }}</td>
+            <td>{{ s.name }}</td>
+            <td>{{ s.email }}</td>
+            <td>{{ s.phone }}</td>
+            <td>{{ s.age }}</td>
+            <td>{{ s.address }}</td>
+            <td>{{ s.social_media }}</td>
+            <td><span class="tag">{{ s.job_status }}</span></td>
+            <td>{{ s.occupation }}</td>
+            <td class="nowrap">{{ s.annual_income }}</td>
+            <td>{{ s.marital_status }}</td>
+            <td>{{ s.children }}</td>
+            <td>{{ s.risk_management }}</td>
+            {% for i in range(1, 21) %}
+              <td>{{ s['q' ~ i] }}</td>
+            {% endfor %}
+            <td class="nowrap">
+              <button class="btn secondary btn-sm" data-action="view">View</button>
+              <button class="btn ghost btn-sm" data-action="copy">Copy</button>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination Controls - server side preserved -->
+    <div class="pagination">
+      {% if pagination.has_prev %}
+        <a href="{{ url_for('view_submissions', page=pagination.prev_num) }}">&laquo; Previous</a>
+      {% endif %}
+      <span>Page {{ pagination.page }} of {{ pagination.pages }}</span>
+      {% if pagination.has_next %}
+        <a href="{{ url_for('view_submissions', page=pagination.next_num) }}">Next &raquo;</a>
+      {% endif %}
+    </div>
+
+  </div>
+
+  <!-- Details Modal -->
+  <div class="modal" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="detailsTitle" style="margin:0; font-size:18px;">Submission details</h2>
+        <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      </div>
+      <div id="detailsBody" class="mt-6 smaller">
+        <!-- populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Utility helpers
+    function parseNumberLike(x){
+      if(x == null) return null;
+      const s = String(x).replace(/[^0-9.\-]/g, "");
+      if(!s) return null;
+      const n = Number(s);
+      return Number.isFinite(n) ? n : null;
+    }
+    function parseDateLike(x){
+      // Accepts ISO, yyyy-mm-dd, common string variants
+      const d = new Date(x);
+      return isNaN(d.getTime()) ? null : d;
+    }
+    function textContent(el){ return (el?.textContent || "").trim(); }
+    function slug(s){ return String(s || "").toLowerCase(); }
+    function download(filename, content, type="text/csv"){
+      const blob = new Blob([content], {type});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    }
+    function toCSV(rows){
+      return rows.map(r => r.map(cell => {
+        const v = String(cell ?? "");
+        if(/[",\n]/.test(v)) return '"' + v.replace(/"/g, '""') + '"';
+        return v;
+      }).join(",")).join("\n");
+    }
+
+    // DOM refs
+    const table = document.getElementById("submissionsTable");
+    const tbody = table.querySelector("tbody");
+    const searchInput = document.getElementById("search");
+    const jobFilter = document.getElementById("jobFilter");
+    const maritalFilter = document.getElementById("maritalFilter");
+    const dateFrom = document.getElementById("dateFrom");
+    const dateTo = document.getElementById("dateTo");
+    const minIncome = document.getElementById("minIncome");
+    const kpiTotal = document.getElementById("kpiTotal");
+    const kpiAvgAge = document.getElementById("kpiAvgAge");
+    const kpiMedianIncome = document.getElementById("kpiMedianIncome");
+    const kpiChildrenYes = document.getElementById("kpiChildrenYes");
+    const kpiChildrenNo  = document.getElementById("kpiChildrenNo");
+    const downloadFilteredBtn = document.getElementById("downloadFilteredBtn");
+    const copySelectedBtn = document.getElementById("copySelectedBtn");
+    const selectAll = document.getElementById("selectAll");
+    const detailsModal = document.getElementById("detailsModal");
+    const modalClose = document.getElementById("modalClose");
+    const detailsBody = document.getElementById("detailsBody");
+
+    // Chart refs
+    const chartJobsCanvas = document.getElementById("chartJobs");
+    const chartIncomeCanvas = document.getElementById("chartIncome");
+    const chartTimeCanvas = document.getElementById("chartTime");
+    const chartMaritalCanvas = document.getElementById("chartMarital");
+    const shimmers = {
+      chartJobsShimmer: document.getElementById("chartJobsShimmer"),
+      chartIncomeShimmer: document.getElementById("chartIncomeShimmer"),
+      chartTimeShimmer: document.getElementById("chartTimeShimmer"),
+      chartMaritalShimmer: document.getElementById("chartMaritalShimmer"),
+    };
+
+    let charts = [];
+    function resetCharts(){
+      charts.forEach(c => c.destroy());
+      charts = [];
+      Object.values(shimmers).forEach(el => el.classList.remove("hidden"));
+      [chartJobsCanvas, chartIncomeCanvas, chartTimeCanvas, chartMaritalCanvas].forEach(c => c.classList.add("hidden"));
+    }
+
+    // Read table rows into data objects
+    function readRows(){
+      const rows = Array.from(tbody.querySelectorAll("tr"));
+      return rows.map(tr => {
+        const cells = Array.from(tr.children);
+        // Adjust indexes since first cell is checkbox
+        let idx = 1;
+        const obj = {
+          _tr: tr,
+          id: textContent(cells[idx++]),
+          timestamp: textContent(cells[idx++]),
+          name: textContent(cells[idx++]),
+          email: textContent(cells[idx++]),
+          phone: textContent(cells[idx++]),
+          age: textContent(cells[idx++]),
+          address: textContent(cells[idx++]),
+          social_media: textContent(cells[idx++]),
+          job_status: textContent(cells[idx++]),
+          occupation: textContent(cells[idx++]),
+          annual_income: textContent(cells[idx++]),
+          marital_status: textContent(cells[idx++]),
+          children: textContent(cells[idx++]),
+          risk_management: textContent(cells[idx++]),
+          questions: [],
+          actionsCell: null
+        };
+        const qStart = idx;
+        // Q1 to Q20
+        for(let i=1;i<=20;i++){
+          obj.questions.push(textContent(cells[idx++]));
+          obj["q"+i] = obj.questions[i-1];
+        }
+        obj.actionsCell = cells[idx] || null;
+        return obj;
+      });
+    }
+
+    const allRows = readRows();
+
+    // Build column toggle controls dynamically
+    function buildColumnToggles(){
+      const toggles = document.getElementById("colToggles");
+      toggles.innerHTML = "";
+      const headers = Array.from(table.querySelectorAll("thead th")).map((th, i) => ({th, i, name: textContent(th)}));
+      headers.forEach(h => {
+        if(h.i === 0) return;
+        const id = "col_" + h.i;
+        const wrap = document.createElement("label");
+        wrap.innerHTML = `
+          <input type="checkbox" id="${id}" data-col-index="${h.i}" checked />
+          ${h.name || "Column " + h.i}
+        `;
+        toggles.appendChild(wrap);
+      });
+      toggles.addEventListener("change", e => {
+        const cb = e.target.closest("input[type=checkbox]");
+        if(!cb) return;
+        const idx = Number(cb.dataset.colIndex);
+        toggleColumn(idx, cb.checked);
+      }, {once:false});
+    }
+    function toggleColumn(index, show){
+      const vis = show ? "" : "none";
+      table.querySelectorAll("tr").forEach(tr => {
+        const cell = tr.children[index];
+        if(cell) cell.style.display = vis;
+      });
+    }
+
+    // Populate filter select options based on current rows
+    function populateFilterOptions(){
+      const jobSet = new Set();
+      const maritalSet = new Set();
+      allRows.forEach(r => {
+        const j = r.job_status.trim();
+        if(j) jobSet.add(j);
+        const m = r.marital_status.trim();
+        if(m) maritalSet.add(m);
+      });
+      for(const v of Array.from(jobSet).sort()){
+        const o = document.createElement("option");
+        o.value = v; o.textContent = v; jobFilter.appendChild(o);
+      }
+      for(const v of Array.from(maritalSet).sort()){
+        const o = document.createElement("option");
+        o.value = v; o.textContent = v; maritalFilter.appendChild(o);
+      }
+    }
+
+    function rowMatchesFilters(r){
+      const q = slug(searchInput.value);
+      if(q){
+        const hay = slug([
+          r.id, r.timestamp, r.name, r.email, r.phone, r.age, r.address, r.social_media,
+          r.job_status, r.occupation, r.annual_income, r.marital_status, r.children, r.risk_management,
+          ...r.questions
+        ].join(" "));
+        if(!hay.includes(q)) return false;
+      }
+      if(jobFilter.value && r.job_status !== jobFilter.value) return false;
+      if(maritalFilter.value && r.marital_status !== maritalFilter.value) return false;
+
+      const from = dateFrom.value ? new Date(dateFrom.value + "T00:00:00") : null;
+      const to = dateTo.value ? new Date(dateTo.value + "T23:59:59") : null;
+      const d = parseDateLike(r.timestamp);
+      if(from && d && d < from) return false;
+      if(to && d && d > to) return false;
+
+      const minInc = parseNumberLike(minIncome.value);
+      if(minInc != null){
+        const inc = parseNumberLike(r.annual_income);
+        if(inc == null || inc < minInc) return false;
+      }
+
+      return true;
+    }
+
+    function applyFilters(){
+      const visible = [];
+      allRows.forEach(r => {
+        const match = rowMatchesFilters(r);
+        r._tr.style.display = match ? "" : "none";
+        if(match) visible.push(r);
+      });
+      updateKPIs(visible);
+      updateCharts(visible);
+      return visible;
+    }
+
+
+
+   function updateKPIs(rows){
+  if (kpiTotal) kpiTotal.textContent = rows.length.toLocaleString();
+
+  const ages = rows.map(r => parseNumberLike(r.age)).filter(n => n != null);
+  const avgAge = ages.length ? (ages.reduce((a,b)=>a+b,0) / ages.length) : null;
+  if (kpiAvgAge) kpiAvgAge.textContent = avgAge != null ? Math.round(avgAge).toString() : "n/a";
+
+  const incomes = rows.map(r => parseNumberLike(r.annual_income)).filter(n => n != null).sort((a,b)=>a-b);
+  const medInc = incomes.length ? (incomes.length % 2 ? incomes[(incomes.length-1)/2] : (incomes[incomes.length/2-1] + incomes[incomes.length/2]) / 2) : null;
+  if (kpiMedianIncome) kpiMedianIncome.textContent = medInc != null ? "$" + Math.round(medInc).toLocaleString() : "n/a";
+
+  // New: % with children / without
+  const total = rows.length;
+  const yesCount = rows.reduce((acc, r) => acc + (hasChildrenField(r.children) ? 1 : 0), 0);
+  const pctYes = total ? Math.round((yesCount / total) * 100) : null;
+  const pctNo  = total ? (100 - pctYes) : null;
+  if (kpiChildrenYes) kpiChildrenYes.textContent = pctYes != null ? pctYes : "n/a";
+  if (kpiChildrenNo)  kpiChildrenNo.textContent  = pctNo  != null ? pctNo  : "n/a";
+ }
+
+
+
+
+    function updateCharts(rows){
+      resetCharts();
+
+      // Job status distribution
+      const jobCounts = {};
+      rows.forEach(r => {
+        const k = r.job_status || "Unknown";
+        jobCounts[k] = (jobCounts[k] || 0) + 1;
+      });
+      const jobLabels = Object.keys(jobCounts);
+      const jobData = Object.values(jobCounts);
+
+      // Income buckets
+      const buckets = {"0-25k":0, "25k-50k":0, "50k-100k":0, "100k-150k":0, "150k+":0};
+      rows.forEach(r => {
+        const n = parseNumberLike(r.annual_income);
+        if(n == null) return;
+        if(n < 25000) buckets["0-25k"]++;
+        else if(n < 50000) buckets["25k-50k"]++;
+        else if(n < 100000) buckets["50k-100k"]++;
+        else if(n < 150000) buckets["100k-150k"]++;
+        else buckets["150k+"]++;
+      });
+
+      // Submissions over time by day
+      const byDay = {};
+      rows.forEach(r => {
+        const d = parseDateLike(r.timestamp);
+        if(!d) return;
+        const key = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+        byDay[key] = (byDay[key] || 0) + 1;
+      });
+      const timeLabels = Object.keys(byDay).sort((a,b)=> new Date(a) - new Date(b));
+      const timeData = timeLabels.map(k => byDay[k]);
+
+      // Marital status
+      const marCounts = {};
+      rows.forEach(r => {
+        const k = r.marital_status || "Unknown";
+        marCounts[k] = (marCounts[k] || 0) + 1;
+      });
+      const marLabels = Object.keys(marCounts);
+      const marData = Object.values(marCounts);
+
+      // Render charts
+      function reveal(id, canvas, cfg){
+        shimmers[id].classList.add("hidden");
+        canvas.classList.remove("hidden");
+        const c = new Chart(canvas.getContext("2d"), cfg);
+        charts.push(c);
+      }
+      if(jobLabels.length){
+        reveal("chartJobsShimmer", chartJobsCanvas, {
+          type: "doughnut",
+          data: { labels: jobLabels, datasets: [{ data: jobData }]},
+          options: { plugins:{ legend:{ position:"bottom" }}, animation:{ duration: 600 } }
+        });
+      }
+      if(rows.length){
+        const incLabels = Object.keys(buckets);
+        const incData = Object.values(buckets);
+        reveal("chartIncomeShimmer", chartIncomeCanvas, {
+          type: "bar",
+          data: { labels: incLabels, datasets: [{ data: incData }]},
+          options: { plugins:{ legend:{ display:false }}, scales:{ y:{ beginAtZero:true }}, animation:{ duration: 600 } }
+        });
+      }
+      if(timeLabels.length){
+        reveal("chartTimeShimmer", chartTimeCanvas, {
+          type: "line",
+          data: { labels: timeLabels, datasets: [{ data: timeData, tension: 0.25, fill: true }]},
+          options: { plugins:{ legend:{ display:false }}, scales:{ y:{ beginAtZero:true }}, animation:{ duration: 600 } }
+        });
+      }
+      if(marLabels.length){
+        reveal("chartMaritalShimmer", chartMaritalCanvas, {
+          type: "pie",
+          data: { labels: marLabels, datasets: [{ data: marData }]},
+          options: { plugins:{ legend:{ position:"bottom" }}, animation:{ duration: 600 } }
+        });
+      }
+    }
+
+
+    function hasChildrenField(v){
+  if (v == null) return false;
+  const n = parseNumberLike(v);
+  if (n != null) return n > 0;               // handles 0, 1, 2...
+  const s = String(v).trim().toLowerCase();   // handles "Yes"/"No"
+  if (!s) return false;
+  if (/(no|none|0)/.test(s)) return false;
+  return /(yes|y|true|has|with)/.test(s);
+    }
+
+    // Row actions
+    function wireRowActions(){
+      tbody.addEventListener("click", e => {
+        const btn = e.target.closest("button");
+        if(!btn) return;
+        const tr = e.target.closest("tr");
+        const action = btn.dataset.action;
+        const row = allRows.find(r => r._tr === tr);
+        if(!row) return;
+
+        if(action === "view"){
+          openDetails(row);
+        }else if(action === "copy"){
+          const payload = extractRowCSVRow(row).join(", ");
+          navigator.clipboard.writeText(payload).then(()=>{
+            btn.textContent = "Copied";
+            setTimeout(()=>{ btn.textContent = "Copy"; }, 800);
+          });
+        }
+      });
+
+      selectAll.addEventListener("change", () => {
+        tbody.querySelectorAll(".rowSelect").forEach(cb => { cb.checked = selectAll.checked; });
+      });
+    }
+
+    function openDetails(row){
+      const fields = [
+        ["ID", row.id],
+        ["Timestamp", row.timestamp],
+        ["Name", row.name],
+        ["Email", row.email],
+        ["Phone", row.phone],
+        ["Age", row.age],
+        ["Address", row.address],
+        ["Social Media", row.social_media],
+        ["Job Status", row.job_status],
+        ["Occupation", row.occupation],
+        ["Annual Income", row.annual_income],
+        ["Marital Status", row.marital_status],
+        ["Children", row.children],
+        ["Risk Management", row.risk_management],
+      ];
+      row.questions.forEach((v, i) => fields.push(["Q"+(i+1), v]));
+
+      const html = `
+        <div class="table-wrap" style="border:none; box-shadow:none; background:transparent;">
+          <table style="min-width: 100%;">
+            <thead><tr><th style="width:220px">Field</th><th>Value</th></tr></thead>
+            <tbody>
+              ${fields.map(([k,v]) => `<tr><td class="nowrap"><strong>${k}</strong></td><td>${v || ""}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+      detailsBody.innerHTML = html;
+      detailsModal.classList.add("open");
+    }
+    modalClose.addEventListener("click", ()=> detailsModal.classList.remove("open"));
+    detailsModal.addEventListener("click", e => { if(e.target === detailsModal) detailsModal.classList.remove("open"); });
+
+    // CSV export of filtered
+    function extractRowCSVRow(r){
+      const arr = [
+        r.id, r.timestamp, r.name, r.email, r.phone, r.age, r.address, r.social_media,
+        r.job_status, r.occupation, r.annual_income, r.marital_status, r.children, r.risk_management,
+        ...r.questions
+      ];
+      return arr;
+    }
+    function currentHeaders(){
+      const heads = Array.from(table.querySelectorAll("thead th")).map(th => textContent(th));
+      // Remove first checkbox header and the last Actions header
+      const trimmed = heads.slice(1, heads.length - 1);
+      return trimmed;
+    }
+    downloadFilteredBtn.addEventListener("click", ()=>{
+      const visible = allRows.filter(r => r._tr.style.display !== "none");
+      const rows = [ currentHeaders(), ...visible.map(extractRowCSVRow) ];
+      const csv = toCSV(rows);
+      download("submissions_filtered.csv", csv);
+    });
+
+    copySelectedBtn.addEventListener("click", ()=>{
+      const selected = Array.from(tbody.querySelectorAll(".rowSelect:checked")).map(cb => cb.closest("tr"));
+      if(!selected.length){ alert("No rows selected"); return; }
+      const rows = [];
+      selected.forEach(tr => {
+        const r = allRows.find(x => x._tr === tr);
+        if(r) rows.push(extractRowCSVRow(r));
+      });
+      const csv = toCSV([currentHeaders(), ...rows]);
+      navigator.clipboard.writeText(csv).then(()=>{
+        copySelectedBtn.textContent = "Copied";
+        setTimeout(()=> copySelectedBtn.textContent = "Copy selected", 900);
+      });
+    });
+
+    // Listeners that drive filtering
+    [searchInput, jobFilter, maritalFilter, dateFrom, dateTo, minIncome].forEach(el => {
+      el.addEventListener("input", debounce(applyFilters, 120));
+      el.addEventListener("change", debounce(applyFilters, 120));
+    });
+    function debounce(fn, ms){
+      let t; return (...a) => { clearTimeout(t); t = setTimeout(()=>fn.apply(null,a), ms); };
+    }
+
+    // Make table headers clickable for sort
+    let sortState = { index: 1, dir: 1 }; // default sort by ID ascending
+    function setupSorting(){
+      table.querySelectorAll("thead th").forEach((th, i) => {
+        if(i === 0) return; // skip checkbox
+        th.style.cursor = "pointer";
+        th.addEventListener("click", ()=>{
+          const dir = (sortState.index === i) ? -sortState.dir : 1;
+          sortState = { index: i, dir };
+          sortByColumn(i, dir);
+        });
+      });
+    }
+    function sortByColumn(i, dir){
+      const rows = Array.from(tbody.querySelectorAll("tr"));
+      rows.sort((a,b)=>{
+        const va = textContent(a.children[i]);
+        const vb = textContent(b.children[i]);
+        const na = parseNumberLike(va);
+        const nb = parseNumberLike(vb);
+        let cmp;
+        if(na != null && nb != null) cmp = na - nb;
+        else{
+          const da = parseDateLike(va);
+          const db = parseDateLike(vb);
+          if(da && db) cmp = da - db;
+          else cmp = va.localeCompare(vb);
+        }
+        return dir * cmp;
+      });
+      rows.forEach(r => tbody.appendChild(r));
+    }
+
+    // Initial boot
+    buildColumnToggles();
+    populateFilterOptions();
+    wireRowActions();
+    setupSorting();
+    const initialVisible = applyFilters();
+
+    // First render charts after a short idle to show shimmers and avoid jank
+    setTimeout(()=> updateCharts(initialVisible), 300);
+
+    // Micro enhancement for small action buttons
+    document.querySelectorAll(".btn-sm").forEach(b=>{
+      b.style.padding = "6px 10px";
+      b.style.fontSize = "12px";
+      b.style.borderRadius = "10px";
+    });
+  </script>
+</body>
+</html>

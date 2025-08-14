@@ -1,0 +1,139 @@
+.fundamentals {
+  width: 44.1px;
+  position: relative;
+  line-height: 2.9px;
+  font-weight: 600;
+  display: inline-block;
+}
+.forex {
+  width: 62.4px;
+  height: 16.2px;
+  border-radius: var(--br-2xs-3);
+  background-color: var(--color-paleturquoise-100);
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: var(--padding-6xs-7) var(--padding-3xs-1);
+  box-sizing: border-box;
+  z-index: 3;
+  text-align: center;
+  color: var(--color-darkslategray-400);
+}
+.tradingInitiation {
+  width: 124.5px;
+  position: relative;
+  display: inline-block;
+}
+.graspEssentialStock {
+  width: 144.5px;
+  position: relative;
+  font-size: var(--font-size-4xs-5);
+  letter-spacing: 0.02em;
+  line-height: 14.5px;
+  display: inline-block;
+  z-index: 1;
+}
+.chartNames {
+  margin-top: -115px;
+  width: 144.5px;
+  height: 95.4px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--gap-3xs);
+  flex-shrink: 0;
+  z-index: 2;
+}
+.chartPlaceholder {
+  width: 84.3px;
+  height: 15.6px;
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.ofStudentsAre {
+  width: 116.8px;
+  position: relative;
+  font-size: var(--font-size-7xs);
+  letter-spacing: 0.02em;
+  line-height: var(--font-size-7xs);
+  display: inline-block;
+  flex-shrink: 0;
+}
+.chartEnrollment {
+  width: 116.8px;
+  height: 27.4px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--gap-7xs-8);
+  flex-shrink: 0;
+  z-index: 1;
+  font-size: var(--font-size-xl-5);
+}
+.chartTypes {
+  width: 144.5px;
+  height: 142px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: var(--padding-95xl-6) 0px 0px;
+  box-sizing: border-box;
+  gap: var(--gap-lgi-6);
+}
+.chartInfo {
+  height: 146.6px;
+  width: 144.5px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 0px 0px var(--padding-8xs-6);
+  box-sizing: border-box;
+  z-index: 2;
+}
+.fundamentalsDetailsIcon {
+  height: 151.3px;
+  width: 185.5px;
+  position: relative;
+  border-radius: var(--br-2xl-4);
+  overflow: hidden;
+  flex-shrink: 0;
+  object-fit: cover;
+  z-index: 1;
+}
+.chartDetailsChild {
+  width: 14.9px;
+  position: relative;
+  background-color: var(--color-gainsboro);
+  height: 14.9px;
+  display: none;
+}
+.chartDetails {
+  height: 200.9px;
+  width: 398.3px;
+  border-radius: var(--br-10xl-9);
+  background-color: var(--color-gray-1200);
+  border: 1.7px solid var(--color-gray-300);
+  box-sizing: border-box;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: var(--padding-4xl-1) var(--padding-4xl) var(--padding-4xl-1)
+    var(--padding-7xl-9);
+  gap: var(--gap-mini);
+  z-index: 5;
+  text-align: left;
+  font-size: var(--font-size-6xs-1);
+  color: var(--color-white);
+  font-family: var(--font-manrope);
+}

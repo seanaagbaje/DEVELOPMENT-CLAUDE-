@@ -1,0 +1,1319 @@
+/* Cards container border effect */
+.cards-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 30px;
+  padding: 2px;
+  background: linear-gradient(
+    135deg,
+    rgba(88, 93, 239, 0.4),
+    rgba(225, 148, 244, 0.2)
+  );
+  mask: linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Main hero container */
+.hero-page {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background-color: #181820;
+  padding: 100px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-container {
+  width: 100%;
+  max-width: 1400px;
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  z-index: 2;
+}
+
+/* Left side content */
+.hero-content {
+  width: 45%;
+  padding-right: 40px;
+}
+
+.hero-title {
+  font-family: 'Manrope', sans-serif;
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: white;
+  margin-bottom: 30px;
+}
+
+.highlight {
+  background: linear-gradient(
+    120deg,
+    #caa97d 0%,
+    #caa97d 45%,
+    #fff8e1 50%,
+    #caa97d 55%,
+    #caa97d 100%
+  );
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: metallicShine 5s linear infinite;
+}
+
+@keyframes metallicShine {
+  0% {
+    background-position: 150% center;
+  }
+  100% {
+    background-position: -150% center;
+  }
+}
+
+.hero-description {
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: white;
+  margin-bottom: 40px;
+}
+
+.regular {
+  font-weight: 400;
+}
+
+.bold {
+  font-weight: 700;
+}
+
+.apply-button {
+  background-color: #585def;
+  border: none;
+  border-radius: 32px;
+  height: 61px;
+  width: 284px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(88, 93, 239, 0.3);
+}
+
+.apply-button span {
+  color: white;
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.apply-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(88, 93, 239, 0.4);
+}
+
+/* Cards container with glow effect */
+.cards-container {
+  width: 50%;
+  height: 650px;
+  position: relative;
+  background-color: rgba(21, 21, 31, 0.7);
+  border-radius: 30px;
+  overflow: visible; /* Allow elements to extend beyond edges */
+  box-shadow: 
+    0 15px 40px rgba(0, 0, 0, 0.3),
+    0 0 40px rgba(88, 93, 239, 0.2);
+  border: 2px solid rgba(48, 48, 72, 0.5);
+}
+
+/* Outer glow effect */
+.cards-container::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  border-radius: 35px;
+  background: transparent;
+  box-shadow: 0 0 25px rgba(88, 93, 239, 0.4);
+  filter: blur(5px);
+  z-index: -1;
+}
+
+/* Inner scrolling container with border and mask effect */
+.scrolling-cards {
+  height: 100%;
+  overflow: hidden;
+  padding: 20px;
+  position: relative;
+  border-radius: 28px;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.3);
+  mask: linear-gradient(90deg, transparent 0%, black 5%, black 95%, transparent 100%);
+  -webkit-mask: linear-gradient(90deg, transparent 0%, black 5%, black 95%, transparent 100%);
+}
+
+/* Create an inner border effect */
+.scrolling-cards::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 28px;
+  box-shadow: 
+    inset 0 0 0 2px rgba(88, 93, 239, 0.3),
+    0 0 20px rgba(88, 93, 239, 0.2);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Enhanced fade effect for seamless appearance */
+.scrolling-cards::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 4;
+  border-radius: 28px;
+  background: linear-gradient(
+    90deg,
+    rgba(15, 15, 24, 1) 0%,
+    rgba(15, 15, 24, 0.8) 3%,
+    transparent 8%,
+    transparent 92%,
+    rgba(15, 15, 24, 0.8) 97%,
+    rgba(15, 15, 24, 1) 100%
+  );
+}
+
+/* Improved infinite scrolling animations */
+.card-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 20px;
+  margin-bottom: 20px;
+  width: max-content;
+}
+
+/* Calculate exact widths for seamless looping */
+.card-row-1 {
+  animation: scrollRight 120s linear infinite;
+}
+
+.card-row-2 {
+  animation: scrollLeft 140s linear infinite;
+}
+
+.card-row-3 {
+  animation: scrollRight 160s linear infinite;
+}
+
+/* Seamless scrolling keyframes */
+@keyframes scrollRight {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-50%));
+  }
+}
+
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(calc(-50%));
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Ensure smooth transitions */
+.card-row * {
+  will-change: transform;
+}
+
+/* Card styling */
+.course-card {
+  flex: 0 0 auto;
+  width: 340px;
+  height: 185px; /* Slightly increased height */
+  background-color: #0f0f18;
+  border-radius: 24px;
+  padding: 15px;
+  display: flex;
+  gap: 15px;
+  margin-bottom: 0;
+  border: 1px solid #232336;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(88, 93, 239, 0.2);
+}
+
+.card-image {
+  width: 40%;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.image-placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: #232336;
+  background-image: linear-gradient(45deg, #2a2a40 25%, transparent 25%, transparent 75%, #2a2a40 75%, #2a2a40), 
+                    linear-gradient(45deg, #2a2a40 25%, transparent 25%, transparent 75%, #2a2a40 75%, #2a2a40);
+  background-size: 10px 10px;
+  background-position: 0 0, 5px 5px;
+}
+
+.card-content {
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Card category pill styling */
+.card-category {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 8px;
+  white-space: nowrap;
+  text-align: center;
+  min-width: fit-content;
+}
+
+/* Different colors for each category */
+.category-fundamentals {
+  background: linear-gradient(135deg, #8B5CF6, #A855F7);
+}
+
+.category-principles {
+  background: linear-gradient(135deg, #06B6D4, #0891B2);
+}
+
+.category-derivatives {
+  background: linear-gradient(135deg, #EF4444, #DC2626);
+}
+
+.category-strategy {
+  background: linear-gradient(135deg, #10B981, #059669);
+}
+
+.category-trading-logic {
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+}
+
+.category-candlestick {
+  background: linear-gradient(135deg, #EC4899, #DB2777);
+}
+
+.category-algorithm {
+  background: linear-gradient(135deg, #6366F1, #4F46E5);
+}
+
+.category-trading-plan {
+  background: linear-gradient(135deg, #8B5CF6, #7C3AED);
+}
+
+.category-taxation {
+  background: linear-gradient(135deg, #84CC16, #65A30D);
+}
+
+.category-emotional {
+  background: linear-gradient(135deg, #F97316, #EA580C);
+}
+
+.category-accounts {
+  background: linear-gradient(135deg, #06B6D4, #0284C7);
+}
+
+.category-live-sessions {
+  background: linear-gradient(135deg, #EF4444, #B91C1C);
+}
+
+.category-curriculum {
+  background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+}
+
+/* Card title styling - limit to 2 lines */
+.card-title {
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+  margin: 0 0 5px 0;
+  line-height: 1.3;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  height: 36px; /* Fixed height for 2 lines */
+}
+
+.card-percentage {
+  font-family: 'Manrope', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+  margin: 0 0 8px 0;
+}
+
+.card-description {
+  font-family: 'Manrope', sans-serif;
+  font-size: 11px;
+  color: white;
+  line-height: 1.3;
+  margin: 0 0 6px 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  height: auto;
+  min-height: 42px; /* Reduced height but still consistent */
+}
+
+.card-enrollment {
+  font-family: 'Manrope', sans-serif;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0 0 8px 0;
+}
+
+/* Card metric styling - make text white */
+.card-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.metric-number {
+  font-family: 'Manrope', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: white !important;
+}
+
+.metric-label {
+  font-family: 'Manrope', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: white !important;
+}
+
+/* User reviews */
+.user-review {
+  position: absolute;
+  background-color: rgba(15, 15, 24, 0.8);
+  backdrop-filter: blur(5px);
+  border-radius: 15px;
+  padding: 12px;
+  width: 200px;
+  z-index: 10;
+}
+
+.top-review {
+  top: 20px;
+  right: -50px;
+}
+
+.bottom-review {
+  bottom: 20px;
+  left: -50px;
+}
+
+.review-text {
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  color: white;
+  margin: 0 0 10px 0;
+  line-height: 1.4;
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+}
+
+.author-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #585def;
+  margin-right: 8px;
+}
+
+.author-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.author-name {
+  font-family: 'Manrope', sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  color: white;
+}
+
+.author-time {
+  font-family: 'Manrope', sans-serif;
+  font-size: 8px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* White text utility class */
+.white-text {
+  color: white !important;
+}
+
+/* Disclaimer text styling - make white */
+.disclaimer-text {
+  position: absolute;
+  bottom: -100px;
+  left: 0;
+  right: 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 10px;
+  color: white !important;
+  text-align: center;
+  line-height: 1.4;
+  padding: 0 20px;
+  z-index: 10;
+}
+
+/* Glow effect */
+.glow-effect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.glow-circle {
+  position: absolute;
+  top: 20%;
+  left: 10%;
+  width: 300px;
+  height: 300px;
+  background-color: #585def;
+  border-radius: 50%;
+  filter: blur(200px);
+  opacity: 0.3;
+}
+
+/* Responsive styles */
+@media (max-width: 1200px) {
+  .hero-container {
+    max-width: 1100px;
+  }
+
+  .hero-title {
+    font-size: 52px;
+  }
+
+  .course-card {
+    width: 300px;
+    height: 170px;
+  }
+}
+
+@media (max-width: 992px) {
+  .hero-container {
+    flex-direction: column-reverse;
+    gap: 60px;
+  }
+
+  .hero-content,
+  .cards-container {
+    width: 100%;
+  }
+
+  .hero-content {
+    padding-right: 0;
+    text-align: center;
+  }
+
+  .apply-button {
+    margin: 0 auto;
+  }
+
+  .cards-container {
+    height: 500px;
+    margin-bottom: 40px;
+  }
+  
+  /* Hide the bottom-left review in mobile/tablet view */
+  .bottom-review {
+    display: none;
+  }
+  
+  /* Move the top review to top right */
+  .top-review {
+    top: -30px;
+    right: -30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 42px;
+  }
+
+  .course-card {
+    width: 280px;
+    height: 160px;
+  }
+
+  .card-title {
+    font-size: 12px;
+  }
+
+  .card-percentage {
+    font-size: 20px;
+  }
+
+  .card-description {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-page {
+    padding: 60px 15px;
+  }
+
+  .hero-title {
+    font-size: 36px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .course-card {
+    width: 250px;
+    height: 150px;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .user-review {
+    width: 180px;
+  }
+
+  .top-review {
+    top: 20px;
+    right: 20px;
+  }
+
+  .bottom-review {
+    bottom: 20px;
+    left: 20px;
+  }
+}
+
+/* Add these updated responsive styles to your existing CSS */
+
+/* Card icon styling - only for devices smaller than large laptops */
+
+/* Large Laptops and Desktops (1200px and up) */
+@media (max-width: 1370px) {
+   .card-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-container {
+    max-width: 1100px;
+  }
+
+  .hero-title {
+    font-size: 52px;
+  }
+
+  .course-card {
+    width: 290px;
+    height: 170px;
+    padding: 15px;
+    gap: 19px;
+  }
+  
+  /* Ensure original layout is preserved */
+  .cards-container {
+    margin-top: 0;
+  }
+  
+  .card-title {
+    font-size: 13px;
+    height: 34px;
+  }
+  
+  .card-description {
+    font-size: 10px;
+    min-height: 39px;
+  }
+  
+  .metric-number {
+    font-size: 18px;
+  }
+  
+  .metric-label {
+    font-size: 10px;
+  }
+}
+
+/* Standard Laptops (992px to 1199px) */
+@media (max-width: 1199px) and (min-width: 993px) {
+  .card-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-container {
+    max-width: 1100px;
+  }
+
+  .hero-title {
+    font-size: 52px;
+  }
+
+  .course-card {
+    width: 320px;
+    height: 170px;
+    padding: 15px;
+    gap: 15px;
+  }
+  
+  /* Ensure original layout is preserved */
+  .cards-container {
+    margin-top: 0;
+  }
+  
+  .card-title {
+    font-size: 13px;
+    height: 34px;
+  }
+  
+  .card-description {
+    font-size: 10px;
+    min-height: 39px;
+  }
+  
+  .metric-number {
+    font-size: 18px;
+  }
+  
+  .metric-label {
+    font-size: 10px;
+  }
+}
+
+/* Small Laptops and Large Tablets (768px to 992px) */
+@media (max-width: 992px) and (min-width: 769px) {
+  .card-icon {
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-container {
+    flex-direction: column-reverse;
+    gap: 60px;
+  }
+
+  .hero-content,
+  .cards-container {
+    width: 100%;
+  }
+
+  .hero-content {
+    padding-right: 0;
+    text-align: center;
+  }
+
+  .apply-button {
+    margin: 0 auto;
+  }
+
+  .cards-container {
+    height: 450px;
+    margin-bottom: 40px;
+  }
+  
+  .course-card {
+    width: 280px;
+    height: 155px;
+    padding: 12px;
+    gap: 12px;
+  }
+  
+  .card-icon {
+    width: 45px;
+    height: 45px;
+  }
+  
+  /* Ensure original layout is preserved */
+  .cards-container {
+    margin-top: 0;
+  }
+  
+  .card-title {
+    font-size: 12px;
+    height: 32px;
+  }
+  
+  .card-description {
+    font-size: 9px;
+    min-height: 36px;
+    -webkit-line-clamp: 3;
+  }
+  
+  .metric-number {
+    font-size: 16px;
+  }
+  
+  .metric-label {
+    font-size: 9px;
+  }
+  
+  .card-category {
+    font-size: 9px;
+    padding: 3px 10px;
+  }
+  
+  /* Hide the bottom-left review in tablet view */
+  .bottom-review {
+    display: none;
+  }
+  
+  /* Move the top review to top right */
+  .top-review {
+    top: -30px;
+    right: -30px;
+  }
+}
+
+/* Standard Tablets (481px to 768px) */
+@media (max-width: 768px) and (min-width: 481px) {
+  .card-icon {
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-container {
+    flex-direction: column-reverse;
+    gap: 50px;
+  }
+
+  .hero-content,
+  .cards-container {
+    width: 100%;
+  }
+
+  .hero-content {
+    padding-right: 0;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: 42px;
+  }
+
+  .cards-container {
+    height: 400px;
+  }
+
+  .course-card {
+    width: 250px;
+    height: 145px;
+    padding: 12px;
+    gap: 10px;
+  }
+  
+  .card-icon {
+    width: 40px;
+    height: 40px;
+  }
+  
+  /* Ensure original layout is preserved */
+  .cards-container {
+    margin-top: 0;
+  }
+
+  .card-title {
+    font-size: 11px;
+    height: 30px;
+    -webkit-line-clamp: 2;
+  }
+
+  .card-description {
+    font-size: 9px;
+    min-height: 33px;
+    -webkit-line-clamp: 3;
+  }
+
+  .metric-number {
+    font-size: 15px;
+  }
+  
+  .metric-label {
+    font-size: 9px;
+  }
+  
+  .card-category {
+    font-size: 8px;
+    padding: 2px 8px;
+  }
+  
+  .bottom-review {
+    display: none;
+  }
+  
+  .top-review {
+    top: -25px;
+    right: -25px;
+    width: 180px;
+  }
+}
+
+/* Large Mobile Phones (376px to 480px) */
+@media (max-width: 480px) and (min-width: 376px) {
+  .card-icon {
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-page {
+    padding: 60px 15px;
+  }
+
+  .hero-title {
+    font-size: 36px;
+  }
+
+  .hero-description {
+    font-size: 14px;
+  }
+
+  .cards-container {
+    height: 350px;
+    margin-top: 20px;
+  }
+
+  /* Hide the third row of cards on large mobile phones */
+  .card-row-3 {
+    display: none;
+  }
+
+  .course-card {
+    width: 210px;
+    height: 135px;
+    padding: 8px;
+    gap: 8px;
+  }
+  
+  .card-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .card-title {
+    font-size: 10px;
+    height: 28px;
+    line-height: 1.2;
+  }
+
+  .card-description {
+    font-size: 8px;
+    min-height: 30px;
+    -webkit-line-clamp: 3;
+    line-height: 1.2;
+  }
+
+  .metric-number {
+    font-size: 14px;
+  }
+  
+  .metric-label {
+    font-size: 8px;
+  }
+  
+  .card-category {
+    font-size: 7px;
+    padding: 2px 6px;
+  }
+
+  .user-review {
+    width: 160px;
+  }
+
+  .top-review {
+    top: -20px;
+    right: -20px;
+  }
+
+  .bottom-review {
+    display: none;
+  }
+}
+
+/* Small Mobile Phones (320px to 375px) */
+@media (max-width: 375px) {
+  .card-icon {
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-page {
+    padding: 50px 10px;
+  }
+
+  .hero-title {
+    font-size: 32px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .apply-button {
+    width: 250px;
+    height: 55px;
+  }
+
+  .cards-container {
+    height: 320px;
+    margin-top: 20px;
+  }
+
+  /* Hide the third row of cards on small mobile phones */
+  .card-row-3 {
+    display: none;
+  }
+
+  .course-card {
+    width: 190px;
+    height: 125px;
+    padding: 8px;
+    gap: 6px;
+  }
+  
+  .card-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .card-title {
+    font-size: 9px;
+    height: 26px;
+    line-height: 1.1;
+  }
+
+  .card-description {
+    font-size: 7px;
+    min-height: 27px;
+    -webkit-line-clamp: 3;
+    line-height: 1.1;
+  }
+
+  .metric-number {
+    font-size: 12px;
+  }
+  
+  .metric-label {
+    font-size: 7px;
+  }
+  
+  .card-category {
+    font-size: 6px;
+    padding: 1px 5px;
+  }
+
+  .user-review {
+    width: 140px;
+  }
+
+  .top-review {
+    top: -15px;
+    right: -15px;
+  }
+
+  .review-text {
+    font-size: 10px;
+  }
+
+  .author-name {
+    font-size: 8px;
+  }
+
+  .author-time {
+    font-size: 7px;
+  }
+}
+
+/* Extra Small Mobile Phones (below 320px) */
+@media (max-width: 319px) {
+  .card-icon {
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-page {
+    padding: 40px 8px;
+  }
+
+  .hero-title {
+    font-size: 28px;
+  }
+
+  .hero-description {
+    font-size: 12px;
+  }
+
+  .apply-button {
+    width: 220px;
+    height: 50px;
+  }
+
+  .cards-container {
+    height: 300px;
+    margin-top: 20px;
+  }
+
+  /* Hide the third row of cards on extra small mobile phones */
+  .card-row-3 {
+    display: none;
+  }
+
+  .course-card {
+    width: 170px;
+    height: 115px;
+    padding: 6px;
+    gap: 6px;
+  }
+  
+  .card-icon {
+    width: 25px;
+    height: 25px;
+  }
+
+  .card-title {
+    font-size: 8px;
+    height: 24px;
+    line-height: 1.1;
+  }
+
+  .card-description {
+    font-size: 7px;
+    min-height: 24px;
+    -webkit-line-clamp: 2;
+    line-height: 1.1;
+  }
+
+  .metric-number {
+    font-size: 11px;
+  }
+  
+  .metric-label {
+    font-size: 6px;
+  }
+  
+  .card-category {
+    font-size: 6px;
+    padding: 1px 4px;
+  }
+
+  .user-review {
+    width: 120px;
+  }
+
+  .top-review {
+    top: -10px;
+    right: -10px;
+  }
+
+  .review-text {
+    font-size: 9px;
+  }
+}
+
+/* -----------------------------------------------------------------
+   ✨ 1. Global “never‑cut” overrides  (place AFTER all other styles)
+   ----------------------------------------------------------------- */
+.course-card {
+  /* Let the card grow vertically if the title/description need room */
+  height: auto !important;       /* overrides every fixed height */
+  min-height: 185px;             /* desktop baseline – adjust in MQs */
+  align-items: flex-start;       /* keep icon + text aligned to top   */
+}
+
+@media (min-width: 1370px) {
+  .course-card {
+  /* Let the card grow vertically if the title/description need room */
+  height: 180px !important;       /* overrides every fixed height */
+  min-height: 185px;             /* desktop baseline – adjust in MQs */
+  align-items: flex-start;       /* keep icon + text aligned to top   */
+}
+}
+
+@media (max-width: 458px) {
+  .course-card {
+  height: auto !important;       /* overrides every fixed height */
+  min-height: 185px;             /* desktop baseline – adjust in MQs */
+  align-items: flex-start;
+  width: 190px;      /* keep icon + text aligned to top   */
+}
+}
+
+.card-title,
+.card-description {
+  /* Remove artificial clipping & make height fluid */
+  height: auto !important;
+  -webkit-line-clamp: unset !important;
+  overflow: visible !important;
+  display: block !important;     /* deactivate the flexbox clamp hack */
+  white-space: normal !important;
+  text-overflow: unset !important;
+}
+
+/* Optional: if you want the gradient‑fade mask on the scroller
+   to stop hiding the very edges of text, relax it a bit */
+.scrolling-cards {
+  mask: linear-gradient(90deg, transparent 0%, black 3%, black 97%, transparent 100%);
+  -webkit-mask: linear-gradient(90deg, transparent 0%, black 3%, black 97%, transparent 100%);
+}
+
+/* -----------------------------------------------------------------
+   ✨ 2. Responsive minimum‑height tweaks
+   ----------------------------------------------------------------- */
+/* ≥1200 px already covered by the global min‑height (185 px) */
+
+/* Standard laptops (992 – 1199 px) */
+@media (max-width: 1400px) {
+  .course-card { min-height: 170px; }
+}
+
+/* Small laptops & large tablets (769 – 992 px) */
+@media (max-width: 992px) {
+  .course-card { min-height: 155px; }
+}
+
+/* Standard tablets (481 – 768 px) */
+@media (max-width: 768px) {
+  .course-card { min-height: 145px; }
+}
+
+/* Large mobile (376 – 480 px) */
+@media (max-width: 480px) {
+  .course-card { min-height: 135px; }
+}
+
+/* Small mobile (320 – 375 px) */
+@media (max-width: 375px) {
+  .course-card { min-height: 125px; }
+}
+
+/* Extra‑small mobile (<320 px) */
+@media (max-width: 319px) {
+  .course-card { min-height: 115px; }
+}

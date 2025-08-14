@@ -1,0 +1,508 @@
+.selectYourTradingExperience,
+.selectYourTradingExperience1 {
+  position: absolute;
+  top: 483.4px;
+  left: 0;
+  width: 724.9px;
+  height: 689.8px;
+  object-fit: contain;
+}
+.selectYourTradingExperience1 {
+  top: 566.1px;
+  left: 1043.8px;
+}
+.round360Texts1 {
+  position: relative;
+  max-width: 100%;
+}
+.round360Texts {
+  display: none;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  max-width: 100%;
+  z-index: 0;
+}
+.selectionScrollDots {
+  width: 68px;
+  height: 8px;
+  object-fit: cover;
+  display: none;
+  z-index: 1;
+}
+.aboutUs1,
+.openRoles {
+  position: absolute;
+  display: inline-block;
+}
+.openRoles {
+  margin: 0 !important;
+  width: 100%;
+  bottom: -13.1px;
+  left: 0;
+  font-size: 48px;
+  line-height: 56px;
+  font-weight: 500;
+  font-family: var(--font-inter);
+  z-index: 2;
+  text-align: center;
+}
+.aboutUs1 {
+  top: 22px;
+  left: 104px;
+  line-height: 16px;
+  font-weight: 600;
+  min-width: 73px;
+}
+.aboutUs {
+  width: 281px;
+  height: 64px;
+  position: relative;
+  border-radius: var(--br-32);
+  background-color: var(--color-goldenrod);
+  display: none;
+  white-space: nowrap;
+  z-index: 3;
+  text-align: center;
+  font-size: var(--font-size-16);
+}
+.heroPageInner {
+  align-self: stretch;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 0 var(--padding-11) 0 var(--padding-3);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.ourMission,
+.tradeitIsTheContainer {
+  position: absolute;
+  display: inline-block;
+}
+.ourMission {
+  top: 30px;
+  left: 50.3px;
+  font-weight: 500;
+  width: 640.6px;
+}
+.tradeitIsTheContainer {
+  top: 123.3px;
+  left: 50px;
+  font-size: var(--font-size-16);
+  letter-spacing: 0.02em;
+  line-height: 31px;
+  width: 846.5px;
+}
+.ourMissionParent,
+.ourVisionParent {
+  align-self: stretch;
+  height: 240px;
+  position: relative;
+  background-color: var(--color-gray-300);
+  display: none;
+  z-index: 5;
+}
+.ourVisionParent {
+  z-index: 6;
+}
+.frameChild {
+  height: 272px;
+  width: 272px;
+  position: absolute;
+  margin: 0 !important;
+  top: -49.9px;
+  left: 120px;
+  filter: blur(400px);
+  border-radius: 50%;
+  background-color: var(--color-mediumslateblue-200);
+}
+.aboutUs3 {
+  margin: 0;
+  width: 384.5px;
+  position: relative;
+  font-size: inherit;
+  line-height: 72px;
+  font-weight: 500;
+  font-family: inherit;
+  display: inline-block;
+  max-width: 100%;
+}
+.atTradeitOur {
+  font-family: var(--font-inter);
+}
+.atTradeitOurMissionIsTo {
+  margin: 0;
+}
+.atTradeitOurContainer {
+  width: 583px;
+  position: relative;
+  font-size: 25.4px;
+  letter-spacing: 0.02em;
+  line-height: 52px;
+  color: var(--color-white);
+  display: inline-block;
+  max-width: 100%;
+}
+.aboutUs2,
+.ellipseParent {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  max-width: 100%;
+}
+.aboutUs2 {
+  background-color: var(--color-gray-300);
+  flex-direction: column;
+  padding: 58px var(--padding-20) 108.7px 55px;
+  box-sizing: border-box;
+  gap: 26.3px;
+  z-index: 1;
+}
+.ellipseParent {
+  flex-direction: row;
+  position: relative;
+  min-width: 460px;
+  text-align: left;
+  font-size: var(--font-size-72);
+  color: var(--color-mediumslateblue-100);
+  font-family: var(--font-inter);
+}
+.wrapperEllipse36,
+.wrapperEllipse36Child {
+  position: absolute;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+.wrapperEllipse36Child {
+  width: 100%;
+  object-fit: contain;
+  transform: scale(3.244);
+}
+.wrapperEllipse36 {
+  bottom: 0;
+  max-height: 100%;
+  width: 713px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wrapperEllipse36Wrapper {
+  height: 713px;
+  width: 644px;
+  position: absolute;
+  margin: 0 !important;
+  top: -270.4px;
+  right: -109px;
+}
+.coreValues {
+  margin: 0;
+  width: 493.9px;
+  position: relative;
+  font-size: inherit;
+  line-height: 72px;
+  font-weight: 500;
+  font-family: inherit;
+  display: inline-block;
+  max-width: 100%;
+}
+.frameParent,
+.heroPage,
+.heroPageWrapper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  max-width: 100%;
+}
+.frameParent {
+  align-self: stretch;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: var(--gap-48);
+}
+.heroPage,
+.heroPageWrapper {
+  box-sizing: border-box;
+}
+.heroPage {
+  flex: 1;
+  flex-direction: column;
+  padding: 56px 109px 217.6px 116px;
+  position: relative;
+  gap: 123.4px;
+}
+.heroPageWrapper {
+  align-self: stretch;
+  flex-direction: row;
+  padding: 0 0 var(--padding-12);
+  text-align: left;
+  font-size: var(--font-size-64);
+  color: var(--color-white);
+  font-family: var(--font-manrope);
+}
+
+/* Large Image Styles */
+.largeImageWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 0;
+  width: 100%;
+}
+
+.largeImage {
+  width: 100%;
+  max-width: 1400px;
+  height: auto;
+  border-radius: 12px;
+  object-fit: contain;
+  display: block;
+}
+
+/* About Us Full Width Section */
+.aboutUsFullWidth {
+  width: 100%;
+  background-color: var(--color-gray-300);
+  padding: 60px 80px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.aboutUsTitle {
+  font-size: 64px;
+  font-weight: 600;
+  color: var(--color-mediumslateblue-100);
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.aboutUsText {
+  font-size: 22px;
+  line-height: 1.8;
+  color: white;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* Enhanced Mobile Responsiveness */
+@media screen and (max-width: 1500px) {
+  .openRoles {
+    font-size: 36px;
+    line-height: 42px;
+  }
+  .ourMission {
+    font-size: 38px;
+  }
+  .aboutUs3 {
+    font-size: 43px;
+    line-height: 43px;
+  }
+  .atTradeitOurContainer {
+    font-size: var(--font-size-20);
+    line-height: 42px;
+  }
+  .coreValues {
+    font-size: 43px;
+    line-height: 43px;
+  }
+  .heroPage {
+    gap: 31px;
+    padding-left: var(--padding-20);
+    padding-right: var(--padding-20);
+    box-sizing: border-box;
+  }
+  
+  /* About Us responsive adjustments for large screens */
+  .aboutUsFullWidth {
+    padding: 50px 60px;
+  }
+  
+  .aboutUsTitle {
+    font-size: 56px;
+  }
+  
+  .aboutUsText {
+    font-size: 20px;
+  }
+}
+
+@media screen and (max-width: 1200px) {
+  .heroPage {
+    gap: 60px;
+  }
+  
+  .aboutUsFullWidth {
+    padding: 40px 50px;
+  }
+  
+  .aboutUsTitle {
+    font-size: 48px;
+  }
+  
+  .aboutUsText {
+    font-size: 18px;
+    max-width: 800px;
+  }
+  
+  .largeImageWrapper {
+    padding: 5px 0;
+  }
+}
+
+@media screen and (max-width: 850px) {
+  .openRoles {
+    font-size: 32px;
+    line-height: 38px;
+  }
+  .ourMission {
+    font-size: 51px;
+  }
+  .aboutUs3 {
+    font-size: 58px;
+    line-height: 58px;
+  }
+  .aboutUs2 {
+    padding-left: 27px;
+    padding-top: 38px;
+    padding-bottom: 71px;
+    box-sizing: border-box;
+  }
+  .ellipseParent {
+    min-width: 100%;
+  }
+  .coreValues {
+    font-size: 58px;
+    line-height: 58px;
+  }
+  .frameParent {
+    gap: var(--gap-24);
+  }
+  .heroPage {
+    padding-top: 23px;
+    padding-bottom: 92px;
+    box-sizing: border-box;
+    gap: 40px;
+  }
+  
+  /* About Us tablet responsive */
+  .aboutUsFullWidth {
+    padding: 40px 30px;
+    margin-bottom: 20px;
+  }
+  
+  .aboutUsTitle {
+    font-size: 42px;
+    margin-bottom: 15px;
+  }
+  
+  .aboutUsText {
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 700px;
+  }
+  
+  .largeImageWrapper {
+    padding: 10px 0;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .openRoles {
+    font-size: 28px;
+    line-height: 34px;
+  }
+  
+  .heroPage {
+    gap: 25px;
+  }
+  
+  .aboutUsFullWidth {
+    padding: 30px 20px;
+    margin-bottom: 15px;
+  }
+  
+  .aboutUsTitle {
+    font-size: 36px;
+    margin-bottom: 12px;
+  }
+  
+  .aboutUsText {
+    font-size: 15px;
+    line-height: 1.5;
+    max-width: 100%;
+  }
+  
+  .largeImageWrapper {
+    padding: 8px 0;
+  }
+  
+  .largeImage {
+    border-radius: 8px;
+  }
+}
+
+@media screen and (max-width: 450px) {
+  .openRoles {
+    font-size: 24px;
+    line-height: 28px;
+  }
+  
+  .heroPage {
+    gap: 20px;
+    padding: var(--padding-36) 54px 141px 58px;
+    box-sizing: border-box;
+  }
+  
+  /* About Us mobile responsive */
+  .aboutUsFullWidth {
+    padding: 25px 15px;
+    margin-bottom: 10px;
+  }
+  
+  .aboutUsTitle {
+    font-size: 28px;
+    margin-bottom: 10px;
+    line-height: 1.1;
+  }
+  
+  .aboutUsText {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  
+  .largeImageWrapper {
+    padding: 15px 0;
+  }
+  
+  .largeImage {
+    border-radius: 6px;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .openRoles {
+    font-size: 20px;
+    line-height: 24px;
+  }
+  
+  .heroPage {
+    gap: 15px;
+  }
+  
+  .aboutUsFullWidth {
+    padding: 20px 12px;
+    margin-bottom: 8px;
+  }
+  
+  .aboutUsTitle {
+    font-size: 24px;
+  }
+  
+  .aboutUsText {
+    font-size: 13px;
+  }
+}
